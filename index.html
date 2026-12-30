@@ -32,10 +32,10 @@
   --ink: #111014;
   --soft: #FBF7EF;
   --tint: #EFE3D3;
-  --muted: #5F564D;
+  --muted: #564F5E;
   --accent: #6D28A8;
   --lilac: #C9A7EB;
-  --line: #DCCDB8;
+  --line: #DCCFE8;
   --hero-fg: #F7F1E6;
   --hero-muted: #D8CFC2;
   --wa: #15803d; /* verde com contraste 5:1 para o texto branco */
@@ -60,6 +60,8 @@ img { max-width: 100%; display: block; }
 .section { padding-block: 4rem; }
 @media (min-width: 768px) { .section { padding-block: 6rem; } }
 .h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem); line-height: 1.15; text-align: center; }
+/* roxo nos títulos sobre fundo creme; sobre preto continuam claros */
+:is(.projects, #portfolio, .reviews-band) .h2, .about h2, .loc h2 { color: var(--accent); }
 .lead { font-size: .875rem; color: var(--muted); text-align: center; margin: 1rem auto 0; max-width: 30rem; line-height: 1.6; }
 .eyebrow { font-family: var(--body); font-size: .75rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
 .icon { width: 1rem; height: 1rem; flex: none; }
@@ -68,7 +70,7 @@ img { max-width: 100%; display: block; }
 .hero { position: relative; overflow: hidden; background: var(--ink); color: var(--hero-fg); }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 11 11 / .3) 0, rgb(11 11 11 / .2) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 88%); pointer-events: none; }
-.hero-inner { position: relative; z-index: 1; min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 3.5rem; }
+.hero-inner { position: relative; z-index: 1; min-height: max(88svh, 44rem); display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 2.25rem; }
 .hero-copy { max-width: 36rem; text-align: center; }
 .brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--lilac); }
 .brand img { width: 7rem; height: auto; margin-inline: auto; }
@@ -88,6 +90,12 @@ img { max-width: 100%; display: block; }
 @media (min-width: 768px) and (max-width: 1023px) { .brand img { width: 7rem; height: auto; margin-inline: auto; }
 @media (min-width: 768px) { .brand img { width: 11rem; margin-inline: 0; } }
 .hero h1 { font-size: 3.25rem; } .lang { top: 1rem; } }
+
+.btn-hero {
+  display: inline-block; margin-top: 1.75rem; padding: .9rem 2rem; border-radius: 999px; background: var(--lilac); color: var(--ink);
+  font-size: .9rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: transform .2s ease, filter .2s;
+}
+.btn-hero:hover { transform: scale(1.02); filter: brightness(1.06); }
 
 /* idiomas */
 .lang { position: absolute; z-index: 3; display: flex; gap: .35rem; top: calc(.85rem + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -115,8 +123,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- PROJETOS (carrossel contínuo) ---------- */
 .projects { border-top: 1px solid var(--line); }
-.projects > .section { padding-block: 2.8rem; }
-@media (min-width: 768px) { .projects > .section { padding-block: 4.2rem; } }
+.projects > .section { padding-block: 2.8rem 1.25rem; }
+@media (min-width: 768px) { .projects > .section { padding-block: 4.2rem 1.5rem; } }
 .car-view { overflow: hidden; padding-bottom: .5rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .car-view.dragging { cursor: grabbing; }
 .car-track { display: flex; width: max-content; will-change: transform; }
@@ -133,8 +141,8 @@ img { max-width: 100%; display: block; }
 .ctrl svg { width: 1.25rem; height: 1.25rem; }
 
 /* ---------- PORTFÓLIO ---------- */
-#portfolio { padding-top: 2.8rem; }
-@media (min-width: 768px) { #portfolio { padding-top: 4.2rem; } }
+#portfolio { padding-top: 1.5rem; }
+@media (min-width: 768px) { #portfolio { padding-top: 2rem; } }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
 .pf { display: block; padding: 0; border: 0; background: none; border-radius: .75rem; overflow: hidden; cursor: zoom-in; }
@@ -259,7 +267,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
-  .btn-wa, .pf .ph, .review-photo img { transition: none; }
+  .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
 <script src="dados.js"></script>
@@ -308,6 +316,7 @@ fbq('track', 'PageView');
       <p class="brand" id="marca-topo" data-d="marca"></p>
       <h1 data-t="h1"></h1>
       <p class="hero-sub" data-t="heroSub"></p>
+      <a class="btn-hero" href="#orcamento" data-t="heroBotao">Pedir orçamento</a>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
@@ -328,6 +337,7 @@ fbq('track', 'PageView');
   </section>
 
   <section class="wrap section" id="portfolio" data-a="aria-label:portfolio" aria-label="Portfólio">
+    <h2 class="h2" style="margin-bottom:2rem" data-t="portTitulo">Portfólio</h2>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -441,7 +451,7 @@ const TXT = {
     form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", ok: "We opened WhatsApp in another tab. Just send the message to get your quote.", link: "Didn't open? Tap here.", semWa: "The WhatsApp number is missing in dados.js. No data was sent." },
     ampliar: "Enlarge: ",
     t: {
-      projetos: "Recent projects", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews on Google",
+      projetos: "Recent projects", portTitulo: "Portfolio", heroBotao: "Get a quote", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews on Google",
       fNome: "Name", fTel: "Phone / WhatsApp", locTitulo: "Find us", direitos: "All rights reserved.",
     },
     a: {
@@ -455,7 +465,7 @@ const TXT = {
     form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", ok: "Abrimos WhatsApp en otra pestaña. Solo envía el mensaje para recibir tu presupuesto.", link: "¿No se abrió? Toca aquí.", semWa: "Falta el número de WhatsApp en dados.js. No se envió ningún dato." },
     ampliar: "Ampliar: ",
     t: {
-      projetos: "Proyectos recientes", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas en Google",
+      projetos: "Proyectos recientes", portTitulo: "Portafolio", heroBotao: "Pedir presupuesto", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas en Google",
       fNome: "Nombre", fTel: "Teléfono / WhatsApp", locTitulo: "Dónde estamos", direitos: "Todos los derechos reservados.",
     },
     a: {
@@ -492,7 +502,7 @@ for (const code of ["pt", "en", "es"]) {
   const T = TXT[code], c = DADOS.textos[code], h = (x) => fill(x, code, true), p = (x) => fill(x, code);
   const estilo = p("{estilo}");
   T.desc = p(c.descricao); T.msg = p(c.whatsapp); T.marquee = c.letreiro.map(p);
-  T.estilos = DADOS.projetos.map((e) => { const [tit, txt] = e[code] || e.pt; return [tit, txt, txt]; });
+  T.estilos = DADOS.projetos.map((e) => { const [tit, txt, alt] = e[code] || e.pt; return [tit, txt, alt || txt]; });
   T.portfolio = DADOS.portfolio.map((e) => e[code] || e.pt);
   Object.assign(T.t, {
     /* última palavra em destaque (lilás itálico); "& cinza", "y gris": não deixa a última palavra sozinha com o conectivo na linha de cima */

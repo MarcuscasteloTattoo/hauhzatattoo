@@ -49,22 +49,20 @@ const DADOS = {
   },
 
   /* ---------- 5. CARROSSEL "PROJETOS RECENTES" ----------
-     Cada linha de idioma é: ["título", "descrição"]. Pode ter mais ou menos projetos (mínimo 4). */
+     Cada linha de idioma é: ["título", "frase do card", "descrição da foto ampliada"]. Pode ter mais ou menos projetos (mínimo 4). */
   projetos: [
-    { foto: "assets/rosas-quadril.webp", pt: ["Rosas no quadril", "Composição floral em preto e cinza que acompanha a curva do quadril até a coxa."], en: ["Roses on the hip", "Black and grey floral piece that follows the curve of the hip down to the thigh."], es: ["Rosas en la cadera", "Composición floral en negro y gris que acompaña la curva de la cadera hasta el muslo."] },
-    { foto: "assets/lirios-braco.webp", pt: ["Ramo de lírios", "Lírios com sombreado em pontilhismo na parte interna do braço."], en: ["Lily branch", "Lilies with dotwork shading on the inner arm."], es: ["Ramo de lirios", "Lirios con sombreado en puntillismo en la parte interna del brazo."] },
-    { foto: "assets/crisantemo-antebraco.webp", pt: ["Crisântemo", "Flor de grande porte em traço preto e sombreado, cobrindo o antebraço."], en: ["Chrysanthemum", "Large-scale flower in black linework and shading, covering the forearm."], es: ["Crisantemo", "Flor de gran tamaño en trazo negro y sombreado, cubriendo el antebrazo."] },
-    { foto: "assets/pets-antebraco.webp", pt: ["Retratos de pets", "Um cachorro e três gatos entre ramos e linhas geométricas, no antebraço."], en: ["Pet portraits", "A dog and three cats among branches and geometric lines, on the forearm."], es: ["Retratos de mascotas", "Un perro y tres gatos entre ramas y líneas geométricas, en el antebrazo."] },
+    { foto: "assets/rosas-quadril.webp", pt: ["Rosas no quadril", "Traço fino que acompanha a curva do corpo, em projeto personalizado.", "Rosas em preto e cinza no quadril e na coxa, com botão e folhagens"], en: ["Roses on the hip", "Fine lines that follow the curve of the body, in a custom project.", "Black and grey roses on the hip and thigh, with a bud and foliage"], es: ["Rosas en la cadera", "Trazo fino que acompaña la curva del cuerpo, en un proyecto personalizado.", "Rosas en negro y gris en la cadera y el muslo, con capullo y follaje"] },
+    { foto: "assets/lirios-braco.webp", pt: ["Ramo de lírios", "Traço fino e pontilhismo, em composição criada sob medida para o braço.", "Ramo de lírios com sombreado em pontilhismo na parte interna do braço"], en: ["Lily branch", "Fine lines and dotwork, in a composition custom-made for the arm.", "Branch of lilies with dotwork shading on the inner arm"], es: ["Ramo de lirios", "Trazo fino y puntillismo, en una composición hecha a medida para el brazo.", "Ramo de lirios con sombreado en puntillismo en la parte interna del brazo"] },
+    { foto: "assets/crisantemo-antebraco.webp", pt: ["Crisântemo", "Pétalas em traço fino e sombra, em desenho personalizado para o antebraço.", "Crisântemo em traço preto com sombreado, cobrindo o antebraço"], en: ["Chrysanthemum", "Petals in fine lines and shading, custom-drawn for the forearm.", "Chrysanthemum in black linework with shading, covering the forearm"], es: ["Crisantemo", "Pétalos en trazo fino y sombra, en un diseño personalizado para el antebrazo.", "Crisantemo en trazo negro con sombreado, cubriendo el antebrazo"] },
+    { foto: "assets/pets-antebraco.webp", pt: ["Retratos de pets", "Traço fino em cada detalhe, em projeto personalizado com os pets da família.", "Retratos de um cachorro e três gatos com ramos e linhas geométricas no antebraço"], en: ["Pet portraits", "Fine lines in every detail, in a custom project with the family pets.", "Portraits of a dog and three cats with branches and geometric lines on the forearm"], es: ["Retratos de mascotas", "Trazo fino en cada detalle, en un proyecto personalizado con las mascotas de la familia.", "Retratos de un perro y tres gatos con ramas y líneas geométricas en el antebrazo"] },
   ],
 
   /* ---------- 6. PORTFÓLIO ----------
-     O texto aparece embaixo da foto ampliada. Pode ter quantas fotos quiser. */
+     O texto aparece embaixo da foto ampliada. Use 6, 12 ou 18 fotos: assim a grade
+     fecha certinho no computador (3 por fileira) e no celular (2 por fileira).
+     Não repita aqui as fotos de "Projetos recentes". */
   portfolio: [
-    { foto: "assets/rosas-quadril.webp", pt: "Rosas em preto e cinza no quadril e na coxa, com botão e folhagens", en: "Black and grey roses on the hip and thigh, with a bud and foliage", es: "Rosas en negro y gris en la cadera y el muslo, con capullo y follaje" },
-    { foto: "assets/lirios-braco.webp", pt: "Ramo de lírios com sombreado em pontilhismo na parte interna do braço", en: "Branch of lilies with dotwork shading on the inner arm", es: "Ramo de lirios con sombreado en puntillismo en la parte interna del brazo" },
-    { foto: "assets/crisantemo-antebraco.webp", pt: "Crisântemo em traço preto com sombreado, cobrindo o antebraço", en: "Chrysanthemum in black linework with shading, covering the forearm", es: "Crisantemo en trazo negro con sombreado, cubriendo el antebrazo" },
     { foto: "assets/peonias-antebraco.webp", pt: "Peônias e folhas em preto e cinza, do cotovelo ao punho", en: "Black and grey peonies and leaves, from elbow to wrist", es: "Peonías y hojas en negro y gris, del codo a la muñeca" },
-    { foto: "assets/pets-antebraco.webp", pt: "Retratos de um cachorro e três gatos com ramos e linhas geométricas no antebraço", en: "Portraits of a dog and three cats with branches and geometric lines on the forearm", es: "Retratos de un perro y tres gatos con ramas y líneas geométricas en el antebrazo" },
     { foto: "assets/andorinhas-antebraco.webp", pt: "Andorinhas, mãos que quase se tocam e a frase One life, one chance no antebraço", en: "Swallows, two hands almost touching and the phrase One life, one chance on the forearm", es: "Golondrinas, manos que casi se tocan y la frase One life, one chance en el antebrazo" },
     { foto: "assets/retrato-familia.webp", pt: "Retrato minimalista de casal de noivos com flores e nomes no antebraço", en: "Minimalist portrait of a bride and groom with flowers and names on the forearm", es: "Retrato minimalista de una pareja de novios con flores y nombres en el antebrazo" },
     { foto: "assets/nossa-senhora.webp", pt: "Nossa Senhora Aparecida em traço fino com auréola pontilhada no antebraço", en: "Fine line Our Lady of Aparecida with a dotted halo on the forearm", es: "Nuestra Señora Aparecida en línea fina con aureola punteada en el antebrazo" },
@@ -74,7 +72,8 @@ const DADOS = {
 
   /* ---------- 7. AVALIAÇÕES DO GOOGLE ----------
      Use só avaliações reais, copiadas do perfil do tatuador no Google.
-     meses = há quantos meses foi escrita. fotos é opcional (até 2).
+     meses = há quantos meses foi escrita. fotos é opcional (até 2) e deve ser a foto
+     que o cliente publicou na avaliação, nunca uma do portfólio.
      Quebra de linha dentro do texto: \n
      Sem avaliações ainda? Deixe lista: [] e a seção inteira some do site. */
   avaliacoes: {
