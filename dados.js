@@ -81,8 +81,8 @@ const DADOS = {
     nota:  "[0,0]",                     // Ex.: "5,0"
     total: "[00]",                      // Ex.: "31"
     lista: [
-      { nome: "[Nome do cliente 1]", meses: 1, texto: "[Cole aqui o texto da avaliação do Google.]", fotos: ["assets/avaliacao-1.webp"] },
-      { nome: "[Nome do cliente 2]", meses: 2, texto: "[Cole aqui o texto da avaliação do Google.]", fotos: ["assets/avaliacao-2.webp"] },
+      { nome: "[Nome do cliente 1]", meses: 1, texto: "[Cole aqui o texto da avaliação do Google.]", fotos: ["assets/avaliacao-1.webp?v=8"] },
+      { nome: "[Nome do cliente 2]", meses: 2, texto: "[Cole aqui o texto da avaliação do Google.]", fotos: ["assets/avaliacao-2.webp?v=8"] },
       { nome: "[Nome do cliente 3]", meses: 3, texto: "[Cole aqui o texto da avaliação do Google.]" },
       { nome: "[Nome do cliente 4]", meses: 4, texto: "[Cole aqui o texto da avaliação do Google.]" },
     ],

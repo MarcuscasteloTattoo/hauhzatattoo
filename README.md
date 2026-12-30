@@ -22,3 +22,7 @@ Campos em `dados.js`; vazio = desligado.
 ## Publicar no GitHub Pages
 
 Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
+
+## Cache
+
+Ao mudar `dados.js` ou trocar uma foto mantendo o nome, aumente o número `?v=` no `index.html` (ou no caminho da foto). Assim o navegador busca a versão nova na hora.
