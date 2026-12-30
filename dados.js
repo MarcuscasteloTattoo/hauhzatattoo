@@ -12,7 +12,7 @@ const DADOS = {
   marca:  "Kauhza Tattoo",              // topo, rodapé e aba. Ex.: "João Silva Tattoo"
   genero: "m",                          // "m" = o tatuador   |   "f" = a tatuadora
 
-  logo: "assets/logo.webp",             // aparece no banner. Vazio = mostra o nome do estúdio
+  logo: "",                             // vazio = nome do estúdio em texto no banner. Com logo: "assets/logo.webp"
 
   /* título grande do banner; também entra nas frases do site */
   estilo: {
