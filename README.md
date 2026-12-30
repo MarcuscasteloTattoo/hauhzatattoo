@@ -10,7 +10,7 @@ Site estático de Kauhza: banner, projetos recentes, portfólio, "Quem sou eu", 
 
 ## Vídeo do banner
 
-`assets/banner-video.mp4`: vertical, sem áudio, H.264, até uns 2 MB. A foto (`banner.webp` e `banner-celular.webp`) aparece enquanto ele carrega, ou no lugar dele se o navegador bloquear o vídeo ou o visitante pedir menos movimento.
+`assets/banner-video.mp4`: vertical, sem áudio, H.264, até uns 2 MB. O site abre direto nele; `banner-video-inicio.webp` é o primeiro quadro, mostrado enquanto carrega (refaça ao trocar o vídeo). A foto (`banner.webp` e `banner-celular.webp`) só aparece se o aparelho bloquear o vídeo ou pedir menos movimento.
 
 ## Formulário e tracking
 

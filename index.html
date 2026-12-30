@@ -16,10 +16,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=12">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
-<link rel="preload" as="image" href="assets/banner.webp" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/banner-celular.webp" media="(max-width: 767.98px)" fetchpriority="high">
+<link rel="icon" type="image/png" href="favicon.png?v=13">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
+<link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
 @font-face { font-family: "Crimson Text Local"; src: url("fonts/CrimsonText-Regular.ttf") format("truetype"); font-weight: 400 500; font-style: normal; font-display: swap; }
@@ -70,8 +69,8 @@ img { max-width: 100%; display: block; }
 /* ---------- HERO ---------- */
 .hero { position: relative; overflow: hidden; background: var(--ink); color: var(--hero-fg); }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.hero-video { position: absolute; left: 0; top: -7%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
-.hero-video.on { opacity: 1; }
+.hero-video { position: absolute; left: 0; top: -7%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
+.hero-video.off { visibility: hidden; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(247 241 230 / .14) 0, rgb(247 241 230 / 0) 30%), linear-gradient(180deg, rgb(11 11 11 / .34) 0, rgb(11 11 11 / .22) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 86%); pointer-events: none; }
 .hero-inner { position: relative; z-index: 1; min-height: max(88svh, 44rem); display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 2.25rem; }
 .hero-copy { max-width: 36rem; text-align: center; }
@@ -272,7 +271,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=12"></script>
+<script src="dados.js?v=13"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -311,9 +310,9 @@ fbq('track', 'PageView');
     <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3C3B6E"/></svg>EN</button>
     <button type="button" data-lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</button>
   </nav>
-  <picture><source media="(max-width: 767.98px)" srcset="assets/banner-celular.webp"><img class="hero-img" src="assets/banner.webp" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt=""></picture>
-  <!-- vídeo do banner: a foto acima fica no lugar enquanto ele carrega ou se não puder tocar -->
-  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="assets/banner-video.mp4" type="video/mp4"></video>
+  <picture><source media="(max-width: 767.98px)" srcset="assets/banner-celular.webp"><img class="hero-img" src="assets/banner.webp" fetchpriority="low" decoding="async" data-a="alt:heroAlt" alt=""></picture>
+  <!-- vídeo do banner: abre direto nele (poster = primeiro quadro). A foto acima só aparece se ele não puder tocar -->
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="assets/banner-video-inicio.webp" aria-hidden="true" tabindex="-1"><source src="assets/banner-video.mp4" type="video/mp4"></video>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="brand" id="marca-topo" data-d="marca"></p>
@@ -575,20 +574,28 @@ document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("cli
 setLang((location.search.match(/[?&]lang=(pt|en|es)\b/) || [])[1] || "pt", true);
 $("year").textContent = new Date().getFullYear();
 
-/* --- vídeo do banner: aparece por cima da foto só quando já está tocando --- */
+/* --- vídeo do banner: toca sozinho ao abrir --- */
 (function () {
   const v = $("hero-video");
-  /* quem pede menos movimento ou economia de dados fica com a foto */
-  if (reduced || navigator.connection?.saveData) { v.removeAttribute("autoplay"); v.pause(); v.innerHTML = ""; v.load(); return; }
-  v.poster = document.querySelector(".hero-img").currentSrc;
-  v.muted = true;
-  const on = () => v.classList.add("on");
-  v.addEventListener("playing", on);
-  if (!v.paused && v.readyState > 2) on();
-  const play = () => v.play()?.catch(() => {});
+  /* quem pede menos movimento no aparelho vê a foto */
+  if (reduced) { v.removeAttribute("autoplay"); v.pause(); v.innerHTML = ""; v.load(); return; }
+  let visivel = true;
+  const foto = (sim) => v.classList.toggle("off", sim);
+  v.defaultMuted = v.muted = true; /* sem som é a condição para o navegador deixar tocar sozinho */
+  const play = () => { if (visivel && !document.hidden) v.play()?.catch((e) => { if (e.name === "NotAllowedError") foto(true); }); };
+  v.addEventListener("playing", () => foto(false));
+  v.querySelector("source").addEventListener("error", () => foto(true));
+  v.addEventListener("canplay", play, { once: true });
   play();
+  /* se o aparelho bloquear (ex.: pouca energia), tenta de novo no primeiro toque, clique ou tecla */
+  const gestos = ["touchend", "click", "keydown"];
+  const tentar = () => { if (v.paused) play(); };
+  gestos.forEach((g) => addEventListener(g, tentar, { passive: true }));
+  v.addEventListener("playing", () => gestos.forEach((g) => removeEventListener(g, tentar)), { once: true });
+  document.addEventListener("visibilitychange", play);
+  addEventListener("pageshow", play);
   /* pausa fora da tela, para não gastar bateria */
-  new IntersectionObserver((e) => (e[0].isIntersecting ? play() : v.pause())).observe(v);
+  new IntersectionObserver((e) => { visivel = e[e.length - 1].isIntersecting; visivel ? play() : v.pause(); }).observe(v);
 })();
 
 /* --- carrossel de projetos: contínuo, pausa no hover, arrasto e setas --- */
