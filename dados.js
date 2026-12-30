@@ -8,13 +8,13 @@ const DADOS = {
   /* ---------- 1. IDENTIDADE ---------- */
   nome:   "Kauhza",
   marca:  "Kauhza Tattoo",
-  titulo: "Kauhza Tattoo | Fine Line em Florianópolis",   // aba do navegador
+  titulo: "Kauhza Tattoo | Fine Line em Rio do Sul",   // aba do navegador
   logo: "",                             // vazio = nome do estúdio em texto no banner. Com logo: "assets/logo.webp"
   estilo: { pt: "fine line delicado", en: "delicate fine line", es: "fine line delicado" },   // título grande do banner
 
   /* ---------- 2. CONTATO E LINKS ---------- */
   whatsapp:  "5547989210345",           // só números, com 55 + DDD
-  dddExemplo: "48",                     // DDD do exemplo no campo de telefone (região dos clientes)
+  dddExemplo: "47",                     // DDD do exemplo no campo de telefone (região dos clientes)
   instagram: "kauhza_tattoo",           // só o usuário, sem @
 
   /* ---------- LEADS E ANÚNCIOS (vazio = desligado) ----------
@@ -24,10 +24,10 @@ const DADOS = {
   planilha: "",                         // Apps Script da planilha de backup
 
   /* ---------- 3. ENDEREÇO ---------- */
-  endereco: ["Av. Hercílio Luz, 639 – sala 801, Centro", "Florianópolis – SC, 88020-000"],
-  regiao:   "Centro · Florianópolis – SC",      // dentro do quadro do mapa
-  cidade:   "Florianópolis",               // ao lado da marca, no banner
-  linkMapa: "https://www.google.com/maps/search/?api=1&query=Av.%20Herc%C3%ADlio%20Luz%2C%20639%2C%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088020-000",
+  endereco: ["Gato Preto Tatuaria", "Alameda Aristiliano Ramos, 767", "Centro, Rio do Sul – SC"],
+  regiao:   "Centro · Rio do Sul – SC",         // dentro do quadro do mapa
+  cidade:   "Rio do Sul",                   // ao lado da marca, no banner
+  linkMapa: "https://www.google.com/maps/search/?api=1&query=Alameda%20Aristiliano%20Ramos%2C%20767%2C%20Centro%2C%20Rio%20do%20Sul%20-%20SC",
 
   /* ---------- PREÇO (a confirmar com a cliente) ----------
      Troque o que está entre colchetes. Ex.: preco "R$0.000 a R$0.000" e sessao "0 a 0 horas" */
