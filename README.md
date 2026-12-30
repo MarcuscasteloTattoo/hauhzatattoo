@@ -5,7 +5,7 @@ Site estático do Hauhza: banner, projetos recentes, portfólio, "Quem sou eu", 
 ## Onde editar
 
 - `dados.js`: nome, estilo, WhatsApp, Instagram, endereço, preço, projetos, portfólio, avaliações, textos, Pixel, webhook e planilha.
-- `assets/`: fotos. Banner 1400 x 2113, retrato 800 x 1000, projetos e portfólio 900 x 1125, até 300 KB cada.
+- `assets/`: fotos. Banner 1400 x 2113, retrato 800 x 1000, projetos e portfólio 900 x 1125, até 300 KB cada. Cada foto de projeto ou portfólio precisa de uma cópia menor com `-480` no nome (480 x 600), usada no celular.
 - Topo do `index.html`, bloco "TROCAR POR TATUADOR": título e texto da prévia do link no WhatsApp.
 
 O que está entre `[colchetes]` ainda precisa ser preenchido.

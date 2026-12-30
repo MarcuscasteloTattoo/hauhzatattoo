@@ -512,7 +512,9 @@ for (const code of ["pt", "en", "es"]) {
 const STARS = '<svg aria-hidden="true"><use href="#i-star"/></svg>'.repeat(5);
 
 function photo(src, alt, lazy = true) {
-  return `<span class="ph"><img src="${src}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async" draggable="false"></span>`;
+  /* o celular carrega a versão menor: foto.webp precisa ter foto-480.webp */
+  const small = src.replace(/\.webp$/, "-480.webp");
+  return `<span class="ph"><img src="${src}" srcset="${small} 480w, ${src} 900w" sizes="(min-width: 768px) 23rem, 50vw" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async" draggable="false"></span>`;
 }
 
 /* --- render --- */
