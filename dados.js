@@ -8,9 +8,9 @@ const DADOS = {
   /* ---------- 1. IDENTIDADE ---------- */
   nome:   "Kauhza",
   marca:  "Kauhza Tattoo",
-  titulo: "Kauhza Tattoo | Traços Finos",   // aba do navegador
+  titulo: "Kauhza Tattoo | Fine Line em Florianópolis",   // aba do navegador
   logo: "",                             // vazio = nome do estúdio em texto no banner. Com logo: "assets/logo.webp"
-  estilo: { pt: "traços finos", en: "fine line", es: "trazos finos" },   // título grande do banner
+  estilo: { pt: "fine line delicado", en: "delicate fine line", es: "fine line delicado" },   // título grande do banner
 
   /* ---------- 2. CONTATO E LINKS ---------- */
   whatsapp:  "5547989210345",           // só números, com 55 + DDD
@@ -36,9 +36,9 @@ const DADOS = {
      Cada idioma é: ["título", "frase do card", "descrição da foto ampliada"]. Mínimo de 4 projetos. */
   projetos: [
     { foto: "assets/rosas-quadril.webp", pt: ["Rosas no quadril", "Traço fino que acompanha a curva do corpo, em projeto personalizado.", "Rosas em preto e cinza no quadril e na coxa, com botão e folhagens"], en: ["Roses on the hip", "Fine lines that follow the curve of the body, in a custom project.", "Black and grey roses on the hip and thigh, with a bud and foliage"], es: ["Rosas en la cadera", "Trazo fino que acompaña la curva del cuerpo, en un proyecto personalizado.", "Rosas en negro y gris en la cadera y el muslo, con capullo y follaje"] },
-    { foto: "assets/lirios-braco.webp", pt: ["Ramo de lírios", "Traço fino e pontilhismo, em composição criada sob medida para o braço.", "Ramo de lírios com sombreado em pontilhismo na parte interna do braço"], en: ["Lily branch", "Fine lines and dotwork, in a composition custom-made for the arm.", "Branch of lilies with dotwork shading on the inner arm"], es: ["Ramo de lirios", "Trazo fino y puntillismo, en una composición hecha a medida para el brazo.", "Ramo de lirios con sombreado en puntillismo en la parte interna del brazo"] },
-    { foto: "assets/crisantemo-antebraco.webp", pt: ["Crisântemo", "Pétalas em traço fino e sombra, em desenho personalizado para o antebraço.", "Crisântemo em traço preto com sombreado, cobrindo o antebraço"], en: ["Chrysanthemum", "Petals in fine lines and shading, custom-drawn for the forearm.", "Chrysanthemum in black linework with shading, covering the forearm"], es: ["Crisantemo", "Pétalos en trazo fino y sombra, en un diseño personalizado para el antebrazo.", "Crisantemo en trazo negro con sombreado, cubriendo el antebrazo"] },
-    { foto: "assets/pets-antebraco.webp", pt: ["Retratos de pets", "Traço fino em cada detalhe, em projeto personalizado com os pets da família.", "Retratos de um cachorro e três gatos com ramos e linhas geométricas no antebraço"], en: ["Pet portraits", "Fine lines in every detail, in a custom project with the family pets.", "Portraits of a dog and three cats with branches and geometric lines on the forearm"], es: ["Retratos de mascotas", "Trazo fino en cada detalle, en un proyecto personalizado con las mascotas de la familia.", "Retratos de un perro y tres gatos con ramas y líneas geométricas en el antebrazo"] },
+    { foto: "assets/lirios-braco.webp", pt: ["Ramo de lírios", "Pontilhismo e leveza, em composição criada sob medida para o braço.", "Ramo de lírios com sombreado em pontilhismo na parte interna do braço"], en: ["Lily branch", "Dotwork and lightness, in a composition custom-made for the arm.", "Branch of lilies with dotwork shading on the inner arm"], es: ["Ramo de lirios", "Puntillismo y ligereza, en una composición hecha a medida para el brazo.", "Ramo de lirios con sombreado en puntillismo en la parte interna del brazo"] },
+    { foto: "assets/crisantemo-antebraco.webp", pt: ["Crisântemo", "Pétalas com contorno e sombra, em desenho personalizado para o antebraço.", "Crisântemo em traço preto com sombreado, cobrindo o antebraço"], en: ["Chrysanthemum", "Petals in linework and shading, custom-drawn for the forearm.", "Chrysanthemum in black linework with shading, covering the forearm"], es: ["Crisantemo", "Pétalos con contorno y sombra, en un diseño personalizado para el antebrazo.", "Crisantemo en trazo negro con sombreado, cubriendo el antebrazo"] },
+    { foto: "assets/pets-antebraco.webp", pt: ["Retratos de pets", "A expressão de cada pet, em projeto personalizado com a família toda.", "Retratos de um cachorro e três gatos com ramos e linhas geométricas no antebraço"], en: ["Pet portraits", "Each pet's expression, in a custom project with the whole family.", "Portraits of a dog and three cats with branches and geometric lines on the forearm"], es: ["Retratos de mascotas", "La expresión de cada mascota, en un proyecto personalizado con toda la familia.", "Retratos de un perro y tres gatos con ramas y líneas geométricas en el antebrazo"] },
   ],
 
   /* ---------- 5. PORTFÓLIO ----------
@@ -73,12 +73,12 @@ const DADOS = {
      {nome} {marca} {estilo} {preco} {sessao} {nota} {total} são preenchidos com os dados acima. */
   textos: {
     pt: {
-      descricao: "Tatuagens em traços finos, com riqueza de detalhes e projetos personalizados. Conheça o trabalho da tatuadora {nome} e solicite seu orçamento pelo WhatsApp.",
-      letreiro: ["{estilo}", "Detalhismo", "Profundidade", "Contraste", "Projetos personalizados", "Exclusividade"],
-      banner: "Tatuagens em traços finos, com delicadeza, precisão e riqueza de detalhes em cada projeto personalizado.",
+      descricao: "Tatuagens autorais em fine line, com riqueza de detalhes e projetos personalizados. Conheça o trabalho da tatuadora {nome} e solicite seu orçamento pelo WhatsApp.",
+      letreiro: ["Fine line", "Delicadeza", "Precisão", "Detalhismo", "Projeto personalizado"],
+      banner: "Tatuagens autorais em linhas finas, com delicadeza, precisão e riqueza de detalhes em cada projeto personalizado.",
       fotoBanner: "{nome} no sofá, com um tablet de desenho nas mãos",
       fotoSobre: "Retrato de {nome}, com tatuagens no pescoço e nos braços",
-      sobre1: "Sou a {nome}, tatuadora especializada em traços finos.",
+      sobre1: "Sou a {nome}, tatuadora especializada em fine line.",
       sobre2: "Cada projeto é criado de forma personalizada, a partir da sua ideia e da sua história, com atenção a cada linha, textura e detalhe.",
       sobre3: "Vamos juntos transformar suas ideias em arte?",
       avaliacoes: "Avaliações reais de quem já tatuou com a {nome}.",
@@ -91,8 +91,8 @@ const DADOS = {
     },
     en: {
       descricao: "Fine line tattoos, rich in detail, with custom projects. Discover the work of tattoo artist {nome} and request your quote on WhatsApp.",
-      letreiro: ["{estilo}", "Attention to detail", "Depth", "Contrast", "Custom projects", "Exclusivity"],
-      banner: "Fine line tattoos with delicacy, precision and rich detail in every custom project.",
+      letreiro: ["Fine line", "Delicacy", "Precision", "Attention to detail", "Custom project"],
+      banner: "Original tattoos in fine lines, with delicacy, precision and rich detail in every custom project.",
       fotoBanner: "{nome} on a sofa, holding a drawing tablet",
       fotoSobre: "Portrait of {nome}, with tattoos on the neck and arms",
       sobre1: "I'm {nome}, a tattoo artist specializing in fine line.",
@@ -107,12 +107,12 @@ const DADOS = {
       whatsapp: "Hi Kau, I came from the website and I'd like a quote!",
     },
     es: {
-      descricao: "Tatuajes de trazos finos, con gran riqueza de detalles y proyectos personalizados. Conoce el trabajo de la tatuadora {nome} y solicita tu presupuesto por WhatsApp.",
-      letreiro: ["{estilo}", "Detallismo", "Profundidad", "Contraste", "Proyectos personalizados", "Exclusividad"],
-      banner: "Tatuajes de trazos finos, con delicadeza, precisión y gran riqueza de detalles en cada proyecto personalizado.",
+      descricao: "Tatuajes de autor en fine line, con gran riqueza de detalles y proyectos personalizados. Conoce el trabajo de la tatuadora {nome} y solicita tu presupuesto por WhatsApp.",
+      letreiro: ["Fine line", "Delicadeza", "Precisión", "Detallismo", "Proyecto personalizado"],
+      banner: "Tatuajes de autor en líneas finas, con delicadeza, precisión y gran riqueza de detalles en cada proyecto personalizado.",
       fotoBanner: "{nome} en un sofá, con una tableta de dibujo en las manos",
       fotoSobre: "Retrato de {nome}, con tatuajes en el cuello y los brazos",
-      sobre1: "Soy {nome}, tatuadora especializada en trazos finos.",
+      sobre1: "Soy {nome}, tatuadora especializada en fine line.",
       sobre2: "Cada proyecto se crea de forma personalizada, a partir de tu idea y tu historia, con atención a cada línea, textura y detalle.",
       sobre3: "¿Transformamos juntos tus ideas en arte?",
       avaliacoes: "Reseñas reales de quienes ya se tatuaron con {nome}. (Reseñas en su portugués original.)",
