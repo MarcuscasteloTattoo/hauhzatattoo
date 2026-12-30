@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=17">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=17">
+<link rel="icon" type="image/png" href="favicon.png?v=18">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=18">
 <link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
@@ -174,9 +174,10 @@ img { max-width: 100%; display: block; }
 .rev-num { font-size: 1.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
 .rev-badge span { font-size: .8rem; font-weight: 500; color: var(--muted); }
 .reviews { margin-top: 2.5rem; display: flex; align-items: stretch; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
+.reviews.aberto { align-items: flex-start; }
 .reviews::-webkit-scrollbar { display: none; }
 /* todos os cartões com a mesma altura */
-.review { flex: none; width: 86%; max-height: 31rem; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
+.review { flex: none; width: 86%; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
 @media (min-width: 640px) { .review { width: calc(50% - .5rem); } }
 @media (min-width: 1024px) { .review { width: calc(33.333% - .667rem); } }
 .review-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; }
@@ -186,7 +187,7 @@ img { max-width: 100%; display: block; }
 .stars { display: flex; gap: .1rem; margin-top: 1.25rem; color: var(--accent); }
 .stars svg { width: 1rem; height: 1rem; }
 .review-text { margin-top: 1rem; font-size: .875rem; line-height: 1.65; min-height: 0; flex: 0 1 auto; overflow-y: auto; scrollbar-width: thin; }
-.review-text.clamp { display: -webkit-box; -webkit-line-clamp: 13; -webkit-box-orient: vertical; overflow: hidden; }
+.review-text.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .review.has-photos .review-text.clamp { -webkit-line-clamp: 4; }
 .more { align-self: flex-start; margin-top: .5rem; padding: 0; border: 0; background: none; color: var(--accent); font-size: .8rem; font-weight: 500; cursor: pointer; text-underline-offset: 3px; }
 .more:hover { text-decoration: underline; }
@@ -241,16 +242,27 @@ img { max-width: 100%; display: block; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.25rem; font-size: .8rem; }
 .foot-links a { display: inline-flex; align-items: center; gap: .4rem; color: var(--hero-muted); text-decoration: none; transition: color .2s; }
 .foot-links a:hover { color: var(--lilac); }
-.foot-links svg { width: 1rem; height: 1rem; }
+.foot-links svg { width: 1rem; height: 1rem; flex: none; }
 footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rgb(201 167 235 / .3); }
 .foot { padding-block: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
 .foot-row { display: flex; align-items: center; gap: .75rem; }
-.foot > * + * { margin-top: .35rem; }
+.foot > * + * { margin-top: .6rem; }
 .foot-brand { font-family: var(--display); font-size: 1.15rem; }
 .foot-ig { display: inline-grid; color: var(--hero-muted); transition: color .2s; }
 .foot-ig:hover { color: var(--lilac); }
 .foot-ig svg { width: 1.1rem; height: 1.1rem; }
 .copy { font-size: .7rem; color: #a8a8a8; }
+
+/* ---------- ESPAÇOS ENTRE SEÇÕES ---------- */
+#portfolio { padding-bottom: 0; }
+#sobre { padding-top: 2.75rem; padding-bottom: 3rem; }
+#localizacao { padding-block: 3rem; }
+.reviews-band > .section, .quote > .section { padding-block: 3rem; }
+@media (min-width: 768px) {
+  #sobre { padding-top: 4rem; padding-bottom: 4.5rem; }
+  #localizacao { padding-block: 4.5rem; }
+  .reviews-band > .section, .quote > .section { padding-block: 4.5rem; }
+}
 
 /* ---------- CELULAR ---------- */
 .lead, .hero-sub { text-wrap: balance; }
@@ -260,8 +272,8 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
 .link::after, .foot-links a::after, .lang button::after { content: ""; position: absolute; inset: -12px -6px; }
 .lang button::after { inset: -8px -2px; }
 @media (max-width: 767.98px) {
-  #portfolio { padding-bottom: 1rem; }
   .hero-video { object-position: 80% 30%; }
+  .brand { font-size: .7rem; letter-spacing: .18em; }
 }
 
 /* ---------- LIGHTBOX ---------- */
@@ -283,7 +295,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=17"></script>
+<script src="dados.js?v=18"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -327,7 +339,7 @@ fbq('track', 'PageView');
   <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="assets/banner-video-inicio.webp" aria-hidden="true" tabindex="-1"><source src="assets/banner-video.mp4" type="video/mp4"></video>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="brand" id="marca-topo" data-d="marca"></p>
+      <p class="brand" id="marca-topo" data-d="topo"></p>
       <h1 data-t="h1"></h1>
       <p class="hero-sub" data-t="heroSub"></p>
       <a class="btn-hero" href="#orcamento" data-t="heroBotao">Pedir orçamento</a>
@@ -435,6 +447,8 @@ fbq('track', 'PageView');
       <p class="foot-brand" data-d="marca"></p>
       <span class="foot-links"><a data-link="instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-d="arroba"></span></a></span>
     </div>
+    <p class="foot-links"><a data-link="whatsapp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="foot-tel"></span></a></p>
+    <p class="foot-links"><a data-link="mapa"><span id="foot-end"></span></a></p>
     <p class="copy">© <span id="year">2026</span> <span data-d="marca"></span>. <span data-t="direitos">Todos os direitos reservados.</span></p>
   </div>
 </footer>
@@ -526,17 +540,20 @@ for (const code of ["pt", "en", "es"]) {
 }
 (function () {
   const arroba = DADOS.instagram.replace(/^@/, "").trim();
-  const d = { nome: DADOS.nome, marca: DADOS.marca, regiao: DADOS.regiao, arroba: "@" + arroba };
+  const d = { nome: DADOS.nome, marca: DADOS.marca, topo: [DADOS.marca, DADOS.cidade].filter(Boolean).join(" · "), regiao: DADOS.regiao, arroba: "@" + arroba };
   document.querySelectorAll("[data-d]").forEach((el) => { el.textContent = d[el.dataset.d]; });
   if (DADOS.logo) $("marca-topo").innerHTML = `<img src="${esc(DADOS.logo)}" alt="${esc(DADOS.marca)}" width="600" height="547">`;
   $("endereco").innerHTML = DADOS.endereco.map(esc).join("<br>");
   /* link vazio no dados.js: o elemento aparece, mas não leva a lugar nenhum */
-  const links = { instagram: arroba && `https://instagram.com/${arroba}`, avaliacoes: DADOS.avaliacoes.link, mapa: DADOS.linkMapa };
+  const links = { instagram: arroba && `https://instagram.com/${arroba}`, avaliacoes: DADOS.avaliacoes.link, mapa: DADOS.linkMapa, whatsapp: DADOS.whatsapp && `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(L.msg)}` };
   document.querySelectorAll("[data-link]").forEach((el) => { const u = links[el.dataset.link]; if (u) { el.href = u; el.target = "_blank"; el.rel = "noopener noreferrer"; } });
   $("rev-link").hidden = !DADOS.avaliacoes.link;
   document.title = DADOS.titulo;
   const wa = DADOS.whatsapp.replace(/\D/g, "");
-  if (/^55\d{10,11}$/.test(wa)) $("f-tel").placeholder = `(${wa.slice(2, 4)}) 99999-9999`;
+  if (DADOS.dddExemplo) $("f-tel").placeholder = `(${DADOS.dddExemplo}) 99999-9999`;
+  /* rodapé: WhatsApp e endereço */
+  $("foot-tel").textContent = wa.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  $("foot-end").textContent = DADOS.endereco.join(", ");
 })();
 const STARS = '<svg aria-hidden="true"><use href="#i-star"/></svg>'.repeat(5);
 
@@ -653,26 +670,31 @@ $("year").textContent = new Date().getFullYear();
 })();
 
 /* --- avaliações --- */
+/* "Ler mais" só aparece quando o texto foi mesmo cortado naquela tela */
+function medirAvaliacoes() {
+  $("reviews").querySelectorAll(".review-text.clamp").forEach((p) => { p.nextElementSibling.hidden = p.scrollHeight <= p.clientHeight + 2; });
+}
+addEventListener("resize", medirAvaliacoes);
+document.fonts?.ready.then(medirAvaliacoes);
 function renderReviews() {
   const box = $("reviews");
   /* com foto primeiro; o resto mantém a ordem (mais recentes primeiro) */
   const order = site.avaliacoes.map((a, i) => i).sort((x, y) => !!(site.avaliacoes[y].fotos || []).length - !!(site.avaliacoes[x].fotos || []).length);
   box.innerHTML = order.map((i) => {
     const a = site.avaliacoes[i];
-    /* "Ler mais" decidido pelo tamanho do texto (sem medir o layout) */
-    const tam = a.texto.length + (a.texto.split("\n").length - 1) * 35;
-    const longo = tam > ((a.fotos || []).length ? 150 : 480);
     const ini = a.nome.replace(/[^\p{L} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
     const fotos = (a.fotos || []).length ? `<div class="review-photos">${a.fotos.map((src) => `<button type="button" class="review-photo" data-src="${src}" aria-label="${esc(L.rev.foto)}"><img src="${src}" alt="${esc(L.rev.foto)}" loading="lazy" decoding="async" draggable="false"></button>`).join("")}</div>` : "";
-    return `<article class="review${(a.fotos || []).length ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div style="min-width:0"><h3>${esc(a.nome)}</h3>${a.meses ? `<time>${esc(L.rev.tempo(a.meses))}</time>` : ""}</div></div><div class="stars" role="img" aria-label="${esc(L.rev.starsAria)}">${STARS}</div><p class="review-text clamp" lang="pt-BR">${esc(a.texto).replace(/\n/g, "<br>")}</p><button type="button" class="more"${longo ? "" : " hidden"}>${esc(L.rev.mais)}</button>${fotos}</article>`;
+    return `<article class="review${(a.fotos || []).length ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div style="min-width:0"><h3>${esc(a.nome)}</h3>${a.meses ? `<time>${esc(L.rev.tempo(a.meses))}</time>` : ""}</div></div><div class="stars" role="img" aria-label="${esc(L.rev.starsAria)}">${STARS}</div><p class="review-text clamp" lang="pt-BR">${esc(a.texto).replace(/\n/g, "<br>")}</p><button type="button" class="more" aria-expanded="false" hidden>${esc(L.rev.mais)}</button>${fotos}</article>`;
   }).join("");
-  /* "Ler mais" só aparece quando o texto foi cortado */
+  medirAvaliacoes();
 }
 $("badge-stars").innerHTML = STARS;
 $("reviews").addEventListener("click", (e) => {
   const b = e.target.closest(".more"); if (!b) return;
   const p = b.previousElementSibling, open = p.classList.toggle("clamp");
   b.textContent = open ? L.rev.mais : L.rev.menos;
+  b.setAttribute("aria-expanded", String(!open));
+  $("reviews").classList.toggle("aberto", !!$("reviews").querySelector('[aria-expanded="true"]'));
 });
 (function () {
   const box = $("reviews"), wrap = $("reviews-box");

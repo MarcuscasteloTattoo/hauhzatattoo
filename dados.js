@@ -14,6 +14,7 @@ const DADOS = {
 
   /* ---------- 2. CONTATO E LINKS ---------- */
   whatsapp:  "5547989210345",           // só números, com 55 + DDD
+  dddExemplo: "48",                     // DDD do exemplo no campo de telefone (região dos clientes)
   instagram: "kauhza_tattoo",           // só o usuário, sem @
 
   /* ---------- LEADS E ANÚNCIOS (vazio = desligado) ----------
@@ -25,6 +26,7 @@ const DADOS = {
   /* ---------- 3. ENDEREÇO ---------- */
   endereco: ["Av. Hercílio Luz, 639 – sala 801, Centro", "Florianópolis – SC, 88020-000"],
   regiao:   "Centro · Florianópolis – SC",      // dentro do quadro do mapa
+  cidade:   "Florianópolis",               // ao lado da marca, no banner
   linkMapa: "https://www.google.com/maps/search/?api=1&query=Av.%20Herc%C3%ADlio%20Luz%2C%20639%2C%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088020-000",
 
   /* ---------- PREÇO (a confirmar com a cliente) ----------
