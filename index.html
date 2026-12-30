@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- título e prévia do link no WhatsApp, Google e redes (esses serviços não leem o dados.js).
      Se o site mudar de endereço, troque também as duas linhas com https:// abaixo -->
-<title>Kauhza Tattoo | Traços Finos em Florianópolis</title>
-<meta name="description" content="Tatuagens em traços finos, projetos personalizados a partir da sua ideia, com atendimento atencioso e mão leve, no Centro de Florianópolis.">
-<meta property="og:title" content="Kauhza Tattoo | Traços Finos em Florianópolis">
-<meta property="og:description" content="Tatuagens em traços finos, projetos personalizados a partir da sua ideia, com atendimento atencioso e mão leve, no Centro de Florianópolis.">
+<title>Kauhza Tattoo | Traços Finos</title>
+<meta name="description" content="Tatuagens em traços finos, com riqueza de detalhes e projetos personalizados. Conheça o trabalho da tatuadora Kauhza e solicite seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="Kauhza Tattoo | Traços Finos">
+<meta property="og:description" content="Tatuagens em traços finos, com riqueza de detalhes e projetos personalizados. Conheça o trabalho da tatuadora Kauhza e solicite seu orçamento pelo WhatsApp.">
 <meta property="og:url" content="https://marcuscastelotattoo.github.io/hauhzatattoo/">
 <meta property="og:image" content="https://marcuscastelotattoo.github.io/hauhzatattoo/assets/previa-link.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=11">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=11">
+<link rel="icon" type="image/png" href="favicon.png?v=12">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
 <link rel="preload" as="image" href="assets/banner.webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/banner-celular.webp" media="(max-width: 767.98px)" fetchpriority="high">
 <style>
@@ -170,26 +170,20 @@ img { max-width: 100%; display: block; }
 .reviews-band { background: var(--soft); border-block: 1px solid var(--line); }
 .rev-badge { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); text-decoration: none; }
 .rev-badge:hover { border-color: var(--accent); }
-.rev-badge .gl { width: 1.35rem; height: 1.35rem; }
 .rev-badge .stars { margin: 0; color: var(--accent); }
 .rev-badge .stars svg { width: 1.05rem; height: 1.05rem; }
 .rev-num { font-size: 1.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg); }
 .rev-badge span { font-size: .8rem; font-weight: 500; color: var(--muted); }
-.rev-pontos { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
-@media (min-width: 768px) { .rev-pontos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.rev-pontos li { padding: 1.75rem 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); text-align: center; font-family: var(--display); font-size: 1.35rem; line-height: 1.25; }
 .reviews { margin-top: 2.5rem; display: flex; align-items: stretch; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
 .reviews::-webkit-scrollbar { display: none; }
 /* todos os cartões com a mesma altura */
-.review { flex: none; width: 86%; height: 31rem; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
+.review { flex: none; width: 86%; max-height: 31rem; scroll-snap-align: start; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
 @media (min-width: 640px) { .review { width: calc(50% - .5rem); } }
 @media (min-width: 1024px) { .review { width: calc(33.333% - .667rem); } }
-.review-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
+.review-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; }
 .avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--ink); color: var(--lilac); font-size: .875rem; font-weight: 600; text-transform: uppercase; }
-.review h3 { font: 500 1rem/1.3 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.review h3 { font: 500 1rem/1.3 var(--body); }
 .review time { display: block; margin-top: .2rem; font-size: .75rem; color: var(--muted); }
-.g-badge { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
-.g-badge svg { width: 1rem; height: 1rem; }
 .stars { display: flex; gap: .1rem; margin-top: 1.25rem; color: var(--accent); }
 .stars svg { width: 1rem; height: 1rem; }
 .review-text { margin-top: 1rem; font-size: .875rem; line-height: 1.65; min-height: 0; flex: 0 1 auto; overflow-y: auto; scrollbar-width: thin; }
@@ -251,11 +245,7 @@ img { max-width: 100%; display: block; }
 .foot-links svg { width: 1rem; height: 1rem; }
 footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rgb(201 167 235 / .3); }
 .foot { padding-block: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
-.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .75rem; }
-.foot-city { font-size: .8rem; color: var(--hero-muted); }
-.foot-row .foot-links { gap: 0; }
-.foot-row > * + *::before { content: "·"; margin-right: .75rem; color: var(--lilac); }
-@media (max-width: 479px) { .foot-city { flex-basis: 100%; } .foot-city::before { display: none; } }
+.foot-row { display: flex; align-items: center; gap: .75rem; }
 .foot > * + * { margin-top: .35rem; }
 .foot-brand { font-family: var(--display); font-size: 1.15rem; }
 .foot-ig { display: inline-grid; color: var(--hero-muted); transition: color .2s; }
@@ -282,7 +272,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=11"></script>
+<script src="dados.js?v=12"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -309,7 +299,6 @@ fbq('track', 'PageView');
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-wa" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C8.85 3 3 8.73 3 15.77c0 2.25.6 4.44 1.75 6.36L3 28.5l6.57-1.69a13.2 13.2 0 0 0 6.47 1.67C23.23 28.48 29 22.75 29 15.71 29 8.73 23.23 3 16.04 3Zm7.59 18.02c-.32.88-1.88 1.69-2.61 1.79-.68.1-1.54.14-2.48-.15-.57-.18-1.3-.42-2.24-.82-3.94-1.67-6.52-5.57-6.72-5.83-.2-.26-1.6-2.09-1.6-3.99 0-1.9 1.01-2.83 1.37-3.22.36-.39.78-.49 1.05-.49h.75c.24 0 .56-.09.88.65.32.75 1.1 2.64 1.2 2.83.1.2.16.42.03.68-.13.26-.2.42-.39.65-.2.23-.41.51-.59.68-.2.2-.4.41-.17.8.23.39 1.02 1.64 2.19 2.66 1.5 1.31 2.77 1.72 3.16 1.92.39.2.62.16.85-.1.23-.26.98-1.12 1.24-1.51.26-.39.52-.33.88-.2.36.13 2.29 1.06 2.68 1.25.39.2.65.29.75.46.1.16.1.94-.22 1.82Z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.4 5.9.8a.6.6 0 0 1 .3 1l-4.3 4.2 1 5.9a.6.6 0 0 1-.8.6L12 17.4l-5.3 2.8a.6.6 0 0 1-.8-.6l1-5.9-4.3-4.2a.6.6 0 0 1 .3-1l5.9-.8Z"/></symbol>
-    <symbol id="i-g" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
@@ -362,6 +351,7 @@ fbq('track', 'PageView');
         <h2 data-d="nome"></h2>
         <p data-t="sobre1"></p>
         <p data-t="sobre2"></p>
+        <p data-t="sobre3"></p>
         <a class="link" data-link="instagram" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-ig"/></svg><span data-d="arroba"></span></a>
       </div>
     </div>
@@ -370,8 +360,7 @@ fbq('track', 'PageView');
   <section class="reviews-band" id="avaliacoes">
     <div class="wrap section">
       <div style="text-align:center">
-        <a class="rev-badge" data-link="google" target="_blank" rel="noopener noreferrer">
-          <svg class="gl" aria-hidden="true"><use href="#i-g"/></svg>
+        <a class="rev-badge" data-link="avaliacoes" target="_blank" rel="noopener noreferrer">
           <b class="rev-num" data-t="nota"></b>
           <span class="stars" aria-hidden="true" id="badge-stars"></span>
           <span data-t="avBadge"></span>
@@ -379,7 +368,6 @@ fbq('track', 'PageView');
         <h2 class="h2" style="margin-top:1.25rem" data-t="avTitulo">O que dizem os clientes</h2>
         <p class="lead" data-t="avLead"></p>
       </div>
-      <ul class="rev-pontos" id="rev-pontos" hidden></ul>
       <div id="reviews-box">
         <div class="reviews" id="reviews" data-a="aria-label:avAria" aria-label="Avaliações de clientes"></div>
         <div class="ctrls" style="margin-top:1rem">
@@ -388,7 +376,7 @@ fbq('track', 'PageView');
         </div>
       </div>
       <div id="rev-link" style="margin-top:2.25rem;text-align:center">
-        <a class="link" data-link="google" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver todas as avaliações no Google</span><svg class="icon"><use href="#i-ext"/></svg></a>
+        <a class="link" data-link="avaliacoes" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver todas as avaliações</span><svg class="icon"><use href="#i-ext"/></svg></a>
       </div>
     </div>
   </section>
@@ -435,7 +423,6 @@ fbq('track', 'PageView');
     <div class="foot-row">
       <p class="foot-brand" data-d="marca"></p>
       <span class="foot-links"><a data-link="instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-d="arroba"></span></a></span>
-      <span class="foot-city" data-d="cidade"></span>
     </div>
     <p class="copy">© <span id="year">2026</span> <span data-d="marca"></span>. <span data-t="direitos">Todos os direitos reservados.</span></p>
   </div>
@@ -455,18 +442,18 @@ fbq('track', 'PageView');
 const TXT = {
   pt: {
     lang: "pt-BR",
-    rev: { tempo: (n) => `há ${n} ${n === 1 ? "mês" : "meses"}`, mais: "Ler mais", menos: "Ler menos", googleAria: "Avaliação do Google", starsAria: "5 de 5 estrelas", foto: "Foto enviada pelo cliente na avaliação" },
+    rev: { tempo: (n) => `há ${n} ${n === 1 ? "mês" : "meses"}`, mais: "Ler mais", menos: "Ler menos", starsAria: "5 de 5 estrelas", foto: "Foto enviada pelo cliente na avaliação" },
     form: { nome: "Nome", tel: "Telefone", errNome: "Digite seu nome.", errTel: "Digite um telefone válido com DDD.", ok: "Abrimos o WhatsApp em outra aba. É só enviar a mensagem para receber seu orçamento.", link: "Não abriu? Toque aqui.", semWa: "Falta preencher o WhatsApp no arquivo dados.js. Nenhum dado foi enviado." },
     ampliar: "Ampliar: ",
     t: { avBadge: "{total} avaliações" }, a: {}, /* o restante é lido da própria página */
   },
   en: {
     lang: "en",
-    rev: { tempo: (n) => `${n} month${n === 1 ? "" : "s"} ago`, mais: "Read more", menos: "Read less", googleAria: "Google review", starsAria: "5 out of 5 stars", foto: "Photo posted by the client with the review" },
+    rev: { tempo: (n) => `${n} month${n === 1 ? "" : "s"} ago`, mais: "Read more", menos: "Read less", starsAria: "5 out of 5 stars", foto: "Photo posted by the client with the review" },
     form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", ok: "We opened WhatsApp in another tab. Just send the message to get your quote.", link: "Didn't open? Tap here.", semWa: "The WhatsApp number is missing in dados.js. No data was sent." },
     ampliar: "Enlarge: ",
     t: {
-      projetos: "Recent projects", portTitulo: "Portfolio", heroBotao: "Get a quote", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews on Google",
+      projetos: "Recent projects", portTitulo: "Portfolio", heroBotao: "Get a quote", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews",
       fNome: "Name", fTel: "Phone / WhatsApp", locTitulo: "Find us", direitos: "All rights reserved.",
     },
     a: {
@@ -476,11 +463,11 @@ const TXT = {
   },
   es: {
     lang: "es",
-    rev: { tempo: (n) => `hace ${n} ${n === 1 ? "mes" : "meses"}`, mais: "Leer más", menos: "Leer menos", googleAria: "Reseña de Google", starsAria: "5 de 5 estrellas", foto: "Foto enviada por el cliente en la reseña" },
+    rev: { tempo: (n) => `hace ${n} ${n === 1 ? "mes" : "meses"}`, mais: "Leer más", menos: "Leer menos", starsAria: "5 de 5 estrellas", foto: "Foto enviada por el cliente en la reseña" },
     form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", ok: "Abrimos WhatsApp en otra pestaña. Solo envía el mensaje para recibir tu presupuesto.", link: "¿No se abrió? Toca aquí.", semWa: "Falta el número de WhatsApp en dados.js. No se envió ningún dato." },
     ampliar: "Ampliar: ",
     t: {
-      projetos: "Proyectos recientes", portTitulo: "Portafolio", heroBotao: "Pedir presupuesto", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas en Google",
+      projetos: "Proyectos recientes", portTitulo: "Portafolio", heroBotao: "Pedir presupuesto", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas",
       fNome: "Nombre", fTel: "Teléfono / WhatsApp", locTitulo: "Dónde estamos", direitos: "Todos los derechos reservados.",
     },
     a: {
@@ -506,6 +493,7 @@ const site = {
 function fill(str, code, html) {
   const v = {
     nome: DADOS.nome, marca: DADOS.marca, estilo: DADOS.estilo[code] || DADOS.estilo.pt,
+    preco: DADOS.preco[code] || DADOS.preco.pt, sessao: DADOS.sessao[code] || DADOS.sessao.pt,
     nota: DADOS.avaliacoes.nota, total: DADOS.avaliacoes.total,
   };
   return str.replace(/\{(\w+)\}/g, (m, k) => (k in v ? (html ? esc(v[k]) : v[k]) : m));
@@ -519,7 +507,7 @@ for (const code of ["pt", "en", "es"]) {
   Object.assign(T.t, {
     /* última palavra em destaque (lilás itálico); "& cinza", "y gris": não deixa a última palavra sozinha com o conectivo na linha de cima */
     h1: esc(estilo.replace(/\p{L}/u, (x) => x.toUpperCase())).replace(/((?:&amp;|e|y) )?(\S+)$/, '<span class="nw">$1<em>$2</em></span>'),
-    heroSub: h(c.banner), sobre1: h(c.sobre1), sobre2: h(c.sobre2),
+    heroSub: h(c.banner), sobre1: h(c.sobre1), sobre2: h(c.sobre2), sobre3: h(c.sobre3),
     nota: esc(code === "en" ? DADOS.avaliacoes.nota.replace(",", ".") : DADOS.avaliacoes.nota), avBadge: h(T.t.avBadge),
     avLead: h(c.avaliacoes), locAviso: h(c.local), orcTitulo: h(c.orcamentoTitulo), orcTexto: h(c.orcamentoTexto), orcSub: h(c.orcamentoChamada), orcBotao: h(c.botao),
   });
@@ -527,17 +515,14 @@ for (const code of ["pt", "en", "es"]) {
 }
 (function () {
   const arroba = DADOS.instagram.replace(/^@/, "").trim();
-  const d = { nome: DADOS.nome, marca: DADOS.marca, regiao: DADOS.regiao, arroba: "@" + arroba, cidade: DADOS.cidade };
+  const d = { nome: DADOS.nome, marca: DADOS.marca, regiao: DADOS.regiao, arroba: "@" + arroba };
   document.querySelectorAll("[data-d]").forEach((el) => { el.textContent = d[el.dataset.d]; });
   if (DADOS.logo) $("marca-topo").innerHTML = `<img src="${esc(DADOS.logo)}" alt="${esc(DADOS.marca)}" width="600" height="547">`;
   $("endereco").innerHTML = DADOS.endereco.map(esc).join("<br>");
   /* link vazio no dados.js: o elemento aparece, mas não leva a lugar nenhum */
-  const links = { instagram: arroba && `https://instagram.com/${arroba}`, google: DADOS.avaliacoes.link, mapa: DADOS.linkMapa };
+  const links = { instagram: arroba && `https://instagram.com/${arroba}`, avaliacoes: DADOS.avaliacoes.link, mapa: DADOS.linkMapa };
   document.querySelectorAll("[data-link]").forEach((el) => { const u = links[el.dataset.link]; if (u) { el.href = u; el.target = "_blank"; el.rel = "noopener noreferrer"; } });
   $("rev-link").hidden = !DADOS.avaliacoes.link;
-  /* sem depoimentos na lista: mostra os destaques no lugar do carrossel */
-  $("reviews-box").hidden = !site.avaliacoes.length;
-  $("rev-pontos").hidden = !!site.avaliacoes.length;
   document.title = DADOS.titulo;
   const wa = DADOS.whatsapp.replace(/\D/g, "");
   if (/^55\d{10,11}$/.test(wa)) $("f-tel").placeholder = `(${wa.slice(2, 4)}) 99999-9999`;
@@ -577,7 +562,6 @@ function setLang(code, first) {
   document.querySelectorAll("[data-a]").forEach((el) => { const [attr, k] = el.dataset.a.split(":"); el.setAttribute(attr, L.a[k] ?? TXT.pt.a[k]); });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === code)));
   renderMarquee(); renderReviews();
-  $("rev-pontos").innerHTML = (DADOS.avaliacoes.destaques[code] || DADOS.avaliacoes.destaques.pt).map((x) => `<li>${esc(x)}</li>`).join("");
   if (first) { renderCarousel(); renderGrid(); return; }
   /* carrossel e grade: só troca textos, sem recriar (não perde posição) */
   document.querySelectorAll("#car-track .style-card").forEach((c, i) => {
@@ -661,7 +645,7 @@ function renderReviews() {
     const longo = tam > ((a.fotos || []).length ? 150 : 480);
     const ini = a.nome.replace(/[^\p{L} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
     const fotos = (a.fotos || []).length ? `<div class="review-photos">${a.fotos.map((src) => `<button type="button" class="review-photo" data-src="${src}" aria-label="${esc(L.rev.foto)}"><img src="${src}" alt="${esc(L.rev.foto)}" loading="lazy" decoding="async" draggable="false"></button>`).join("")}</div>` : "";
-    return `<article class="review${(a.fotos || []).length ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div style="min-width:0"><h3>${esc(a.nome)}</h3><time>${esc(L.rev.tempo(a.meses))}</time></div><span class="g-badge" role="img" aria-label="${esc(L.rev.googleAria)}"><svg><use href="#i-g"/></svg></span></div><div class="stars" role="img" aria-label="${esc(L.rev.starsAria)}">${STARS}</div><p class="review-text clamp" lang="pt-BR">${esc(a.texto).replace(/\n/g, "<br>")}</p><button type="button" class="more"${longo ? "" : " hidden"}>${esc(L.rev.mais)}</button>${fotos}</article>`;
+    return `<article class="review${(a.fotos || []).length ? " has-photos" : ""}"><div class="review-head"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div style="min-width:0"><h3>${esc(a.nome)}</h3>${a.meses ? `<time>${esc(L.rev.tempo(a.meses))}</time>` : ""}</div></div><div class="stars" role="img" aria-label="${esc(L.rev.starsAria)}">${STARS}</div><p class="review-text clamp" lang="pt-BR">${esc(a.texto).replace(/\n/g, "<br>")}</p><button type="button" class="more"${longo ? "" : " hidden"}>${esc(L.rev.mais)}</button>${fotos}</article>`;
   }).join("");
   /* "Ler mais" só aparece quando o texto foi cortado */
 }

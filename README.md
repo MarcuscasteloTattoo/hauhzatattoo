@@ -1,6 +1,6 @@
 # Kauhza Tattoo
 
-Site estático de Kauhza: banner, projetos recentes, portfólio, "Quem sou eu", avaliações do Google, localização e formulário de orçamento que abre o WhatsApp. Em português, inglês e espanhol (`?lang=en` e `?lang=es` abrem direto no idioma). Não precisa de build.
+Site estático de Kauhza: banner, projetos recentes, portfólio, "Quem sou eu", avaliações, localização e formulário de orçamento que abre o WhatsApp. Em português, inglês e espanhol (`?lang=en` e `?lang=es` abrem direto no idioma). Não precisa de build.
 
 ## Onde editar
 

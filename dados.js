@@ -8,9 +8,9 @@ const DADOS = {
   /* ---------- 1. IDENTIDADE ---------- */
   nome:   "Kauhza",
   marca:  "Kauhza Tattoo",
-  titulo: "Kauhza Tattoo | Traços Finos em Florianópolis",   // aba do navegador
+  titulo: "Kauhza Tattoo | Traços Finos",   // aba do navegador
   logo: "",                             // vazio = nome do estúdio em texto no banner. Com logo: "assets/logo.webp"
-  estilo: { pt: "Traços Finos", en: "Fine Line", es: "Trazos Finos" },   // título grande do banner
+  estilo: { pt: "traços finos", en: "fine line", es: "trazos finos" },   // título grande do banner
 
   /* ---------- 2. CONTATO E LINKS ---------- */
   whatsapp:  "5547989210345",           // só números, com 55 + DDD
@@ -23,10 +23,14 @@ const DADOS = {
   planilha: "",                         // Apps Script da planilha de backup
 
   /* ---------- 3. ENDEREÇO ---------- */
-  endereco: ["Loom Tattoo Gallery", "Av. Hercílio Luz, 639, sala 801", "Centro, Florianópolis/SC"],
-  regiao:   "Loom Tattoo Gallery · Centro, Florianópolis/SC",   // dentro do quadro do mapa
-  cidade:   "Centro, Florianópolis/SC",                          // rodapé
-  linkMapa: "https://www.google.com/maps/search/?api=1&query=Av.%20Herc%C3%ADlio%20Luz%2C%20639%2C%20Centro%2C%20Florian%C3%B3polis%20-%20SC",
+  endereco: ["Av. Hercílio Luz, 639 – sala 801, Centro", "Florianópolis – SC, 88020-000"],
+  regiao:   "Centro · Florianópolis – SC",      // dentro do quadro do mapa
+  linkMapa: "https://www.google.com/maps/search/?api=1&query=Av.%20Herc%C3%ADlio%20Luz%2C%20639%2C%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088020-000",
+
+  /* ---------- PREÇO (a confirmar com a cliente) ----------
+     Troque o que está entre colchetes. Ex.: preco "R$0.000 a R$0.000" e sessao "0 a 0 horas" */
+  preco:  { pt: "[VALOR A CONFIRMAR COM A CLIENTE]", en: "[PRICE TO BE CONFIRMED]", es: "[VALOR A CONFIRMAR]" },
+  sessao: { pt: "[DURAÇÃO A CONFIRMAR]", en: "[DURATION TO BE CONFIRMED]", es: "[DURACIÓN A CONFIRMAR]" },
 
   /* ---------- 4. CARROSSEL "PROJETOS RECENTES" ----------
      Cada idioma é: ["título", "frase do card", "descrição da foto ampliada"]. Mínimo de 4 projetos. */
@@ -50,71 +54,72 @@ const DADOS = {
     { foto: "assets/escrita-homenagem.webp", pt: "Escrita à mão reproduzida do papel para a pele, em traço fino", en: "Handwriting reproduced from paper to skin in fine line", es: "Escritura a mano reproducida del papel a la piel, en línea fina" },
   ],
 
-  /* ---------- 6. AVALIAÇÕES DO GOOGLE ----------
-     lista: só avaliações reais, com o texto copiado do Google. Modelo de uma linha:
-       { nome: "Cliente Google", meses: 2, texto: "texto copiado do Google" },
-     (fotos: ["assets/foto.webp"] é opcional: só a foto que o cliente publicou, nunca uma do portfólio)
-     Enquanto a lista estiver vazia, o site mostra os destaques no lugar dos depoimentos. */
+  /* ---------- 6. AVALIAÇÕES ----------
+     Só avaliações reais, da página de avaliações da Kauhza.
+     Opcionais: meses: 2 (há quantos meses) e fotos: ["assets/foto.webp"] (só a que o cliente enviou). */
   avaliacoes: {
-    link:  "",                          // link do perfil no Google. Vazio = o link não aparece
+    link:  "https://kauhza-tattoo.mysoftr.app/avaliacoes",
     nota:  "5,0",
     total: "27",
-    lista: [],
-    destaques: {
-      pt: ["Atendimento atencioso", "Mão leve", "Clientes que voltam"],
-      en: ["Attentive service", "A light hand", "Clients who come back"],
-      es: ["Atención cuidadosa", "Mano ligera", "Clientes que vuelven"],
-    },
+    lista: [
+      { nome: "Maria Eduarda Kreusch de Andrade", texto: "Amo o trabalho da Kauana, todas as 9 tatuagens que tenho fiz com ela e com certeza quero fazer mais. O trabalho dela é impecável" },
+      { nome: "Naiana Nagel", texto: "A Kau é super atenciosa! Fui muito bem recebida e acolhida desde o primeiro momento. Além de ser uma profissional incrível, transmite muito carinho e cuidado em cada detalhe. Amei a experiência e super recomendo!" },
+      { nome: "Maiara Hoffmann", texto: "Profissional incrível. Depois que comecei a fazer minhas tattoos com ela, não troquei mais de estúdio. Super recomendo e indico." },
+      { nome: "Cristina Natacha Marchi Julia", texto: "Ela foi super gentil e educada comigo, fiz a tatuagem na mão, doeu um pouco mas a mão dela é bem leve então não dói tanto. Gostei muito de conversar com ela, faria outra tatuagem com ela sim" },
+    ],
   },
 
   /* ---------- 7. TEXTOS DO SITE ----------
-     {nome} {marca} {estilo} {nota} {total} são preenchidos com os dados acima. */
+     {nome} {marca} {estilo} {preco} {sessao} {nota} {total} são preenchidos com os dados acima. */
   textos: {
     pt: {
-      descricao: "Tatuagens em traços finos, projetos personalizados a partir da sua ideia, com atendimento atencioso e mão leve, no Centro de Florianópolis.",
-      letreiro: ["{estilo}", "Projetos personalizados", "Mão leve", "Atendimento atencioso", "Hora marcada", "Florianópolis"],
-      banner: "Tatuagens em traços finos, projetos personalizados a partir da sua ideia, com atendimento atencioso e mão leve, no Centro de Florianópolis.",
+      descricao: "Tatuagens em traços finos, com riqueza de detalhes e projetos personalizados. Conheça o trabalho da tatuadora {nome} e solicite seu orçamento pelo WhatsApp.",
+      letreiro: ["{estilo}", "Detalhismo", "Profundidade", "Contraste", "Projetos personalizados", "Exclusividade"],
+      banner: "Tatuagens em traços finos, com delicadeza, precisão e riqueza de detalhes em cada projeto personalizado.",
       fotoBanner: "{nome} no sofá, com um tablet de desenho nas mãos",
       fotoSobre: "Retrato de {nome}, com tatuagens no pescoço e nos braços",
-      sobre1: "Especialista em traços finos, com 8 anos de experiência.",
-      sobre2: "Projetos personalizados a partir da ideia e da história de cada cliente, com atenção a cada detalhe.",
-      avaliacoes: "O que clientes destacam nas avaliações do Google.",
+      sobre1: "Sou a {nome}, tatuadora especializada em traços finos.",
+      sobre2: "Cada projeto é criado de forma personalizada, a partir da sua ideia e da sua história, com atenção a cada linha, textura e detalhe.",
+      sobre3: "Vamos juntos transformar suas ideias em arte?",
+      avaliacoes: "Avaliações reais de quem já tatuou com a {nome}.",
       local: "Estúdio privado. Atendimento somente com hora marcada.",
-      orcamentoTitulo: "Peça seu orçamento",
-      orcamentoTexto: "Cada projeto é único. Envie sua ideia, tamanho aproximado e local do corpo para receber seu orçamento.",
-      orcamentoChamada: "Preencha abaixo e continue pelo WhatsApp",
+      orcamentoTitulo: "Qual o valor médio de uma tatuagem com a {nome}?",
+      orcamentoTexto: "Uma tatuagem com a <strong>{nome}</strong> custa em média de <strong>{preco}</strong>, <strong>sessão de {sessao}</strong>.",
+      orcamentoChamada: "Solicite seu orçamento se cadastrando abaixo",
       botao: "Quero receber meu orçamento",
       whatsapp: "Olá Kau, vim pelo site e gostaria de um orçamento!",
     },
     en: {
-      descricao: "Fine line tattoos, custom projects based on your idea, with attentive service and a light hand, in downtown Florianópolis.",
-      letreiro: ["{estilo}", "Custom projects", "Light hand", "Attentive service", "By appointment", "Florianópolis"],
-      banner: "Fine line tattoos, custom projects based on your idea, with attentive service and a light hand, in downtown Florianópolis.",
+      descricao: "Fine line tattoos, rich in detail, with custom projects. Discover the work of tattoo artist {nome} and request your quote on WhatsApp.",
+      letreiro: ["{estilo}", "Attention to detail", "Depth", "Contrast", "Custom projects", "Exclusivity"],
+      banner: "Fine line tattoos with delicacy, precision and rich detail in every custom project.",
       fotoBanner: "{nome} on a sofa, holding a drawing tablet",
       fotoSobre: "Portrait of {nome}, with tattoos on the neck and arms",
-      sobre1: "Fine line specialist with 8 years of experience.",
-      sobre2: "Custom projects based on each client's idea and story, with attention to every detail.",
-      avaliacoes: "What clients highlight in their Google reviews.",
+      sobre1: "I'm {nome}, a tattoo artist specializing in fine line.",
+      sobre2: "Every project is custom-made from your idea and your story, with attention to every line, texture and detail.",
+      sobre3: "Shall we turn your ideas into art together?",
+      avaliacoes: "Real reviews from people who got tattooed by {nome}. (Reviews shown in their original Portuguese.)",
       local: "Private studio. Visits by appointment only.",
-      orcamentoTitulo: "Get your quote",
-      orcamentoTexto: "Every project is unique. Send your idea, approximate size and body placement to get your quote.",
-      orcamentoChamada: "Fill in below and continue on WhatsApp",
+      orcamentoTitulo: "What is the average price of a tattoo with {nome}?",
+      orcamentoTexto: "A tattoo with <strong>{nome}</strong> costs on average <strong>{preco}</strong>, <strong>session length: {sessao}</strong>.",
+      orcamentoChamada: "Request your quote by signing up below",
       botao: "Get my quote",
       whatsapp: "Hi Kau, I came from the website and I'd like a quote!",
     },
     es: {
-      descricao: "Tatuajes de trazos finos, proyectos personalizados a partir de tu idea, con atención cuidadosa y mano ligera, en el Centro de Florianópolis.",
-      letreiro: ["{estilo}", "Proyectos personalizados", "Mano ligera", "Atención cuidadosa", "Con cita previa", "Florianópolis"],
-      banner: "Tatuajes de trazos finos, proyectos personalizados a partir de tu idea, con atención cuidadosa y mano ligera, en el Centro de Florianópolis.",
+      descricao: "Tatuajes de trazos finos, con gran riqueza de detalles y proyectos personalizados. Conoce el trabajo de la tatuadora {nome} y solicita tu presupuesto por WhatsApp.",
+      letreiro: ["{estilo}", "Detallismo", "Profundidad", "Contraste", "Proyectos personalizados", "Exclusividad"],
+      banner: "Tatuajes de trazos finos, con delicadeza, precisión y gran riqueza de detalles en cada proyecto personalizado.",
       fotoBanner: "{nome} en un sofá, con una tableta de dibujo en las manos",
       fotoSobre: "Retrato de {nome}, con tatuajes en el cuello y los brazos",
-      sobre1: "Especialista en trazos finos, con 8 años de experiencia.",
-      sobre2: "Proyectos personalizados a partir de la idea y la historia de cada cliente, con atención a cada detalle.",
-      avaliacoes: "Lo que los clientes destacan en las reseñas de Google.",
+      sobre1: "Soy {nome}, tatuadora especializada en trazos finos.",
+      sobre2: "Cada proyecto se crea de forma personalizada, a partir de tu idea y tu historia, con atención a cada línea, textura y detalle.",
+      sobre3: "¿Transformamos juntos tus ideas en arte?",
+      avaliacoes: "Reseñas reales de quienes ya se tatuaron con {nome}. (Reseñas en su portugués original.)",
       local: "Estudio privado. Atención solo con cita previa.",
-      orcamentoTitulo: "Pide tu presupuesto",
-      orcamentoTexto: "Cada proyecto es único. Envía tu idea, el tamaño aproximado y la zona del cuerpo para recibir tu presupuesto.",
-      orcamentoChamada: "Completa abajo y continúa por WhatsApp",
+      orcamentoTitulo: "¿Cuál es el precio promedio de un tatuaje con {nome}?",
+      orcamentoTexto: "Un tatuaje con <strong>{nome}</strong> cuesta en promedio <strong>{preco}</strong>, <strong>sesión de {sessao}</strong>.",
+      orcamentoChamada: "Solicita tu presupuesto registrándote abajo",
       botao: "Quiero recibir mi presupuesto",
       whatsapp: "¡Hola Kau! Vengo del sitio web y me gustaría un presupuesto.",
     },
