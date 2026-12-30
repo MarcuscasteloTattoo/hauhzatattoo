@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=15">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
+<link rel="icon" type="image/png" href="favicon.png?v=16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=16">
 <link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
@@ -252,6 +252,18 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
 .foot-ig svg { width: 1.1rem; height: 1.1rem; }
 .copy { font-size: .7rem; color: #a8a8a8; }
 
+/* ---------- CELULAR ---------- */
+.lead, .hero-sub { text-wrap: balance; }
+.about p, .loc-addr, .loc-note, .review-text, .style-card p { text-wrap: pretty; }
+/* área de toque maior sem mudar o visual */
+.link, .foot-links a, .lang button { position: relative; }
+.link::after, .foot-links a::after, .lang button::after { content: ""; position: absolute; inset: -12px -6px; }
+.lang button::after { inset: -8px -2px; }
+@media (max-width: 767.98px) {
+  #portfolio { padding-bottom: 1rem; }
+  .hero-video { object-position: 80% 30%; }
+}
+
 /* ---------- LIGHTBOX ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(8 8 8 / .94); }
 .lb-media img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; border-radius: .5rem; }
@@ -271,7 +283,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=15"></script>
+<script src="dados.js?v=16"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
