@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=14">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=14">
+<link rel="icon" type="image/png" href="favicon.png?v=15">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
 <link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
@@ -271,7 +271,7 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=14"></script>
+<script src="dados.js?v=15"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -505,7 +505,7 @@ for (const code of ["pt", "en", "es"]) {
   T.portfolio = DADOS.portfolio.map((e) => e[code] || e.pt);
   Object.assign(T.t, {
     /* última palavra em destaque (lilás itálico); "& cinza", "y gris": não deixa a última palavra sozinha com o conectivo na linha de cima */
-    h1: esc(estilo.replace(/\p{L}/u, (x) => x.toUpperCase())).replace(/((?:&amp;|e|y) )?(\S+)$/, '<span class="nw">$1<em>$2</em></span>'),
+    h1: esc(estilo.replace(/\p{L}/u, (x) => x.toUpperCase())).replace(/((?<=\s)(?:&amp;|e|y) )?(\S+)$/, '<span class="nw">$1<em>$2</em></span>'),
     heroSub: h(c.banner), sobre1: h(c.sobre1), sobre2: h(c.sobre2), sobre3: h(c.sobre3),
     nota: esc(code === "en" ? DADOS.avaliacoes.nota.replace(",", ".") : DADOS.avaliacoes.nota), avBadge: h(T.t.avBadge),
     avLead: h(c.avaliacoes), locAviso: h(c.local), orcTitulo: h(c.orcamentoTitulo), orcTexto: h(c.orcamentoTexto), orcSub: h(c.orcamentoChamada), orcBotao: h(c.botao),
