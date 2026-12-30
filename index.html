@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=8">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=8">
+<link rel="icon" type="image/png" href="favicon.png?v=9">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
 <link rel="preload" as="image" href="assets/banner.webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/banner-celular.webp" media="(max-width: 767.98px)" fetchpriority="high">
 <style>
@@ -69,7 +69,9 @@ img { max-width: 100%; display: block; }
 /* ---------- HERO ---------- */
 .hero { position: relative; overflow: hidden; background: var(--ink); color: var(--hero-fg); }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 11 11 / .3) 0, rgb(11 11 11 / .2) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 88%); pointer-events: none; }
+.hero-video { position: absolute; left: 0; top: -7%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.hero-video.on { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(247 241 230 / .14) 0, rgb(247 241 230 / 0) 30%), linear-gradient(180deg, rgb(11 11 11 / .34) 0, rgb(11 11 11 / .22) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 86%); pointer-events: none; }
 .hero-inner { position: relative; z-index: 1; min-height: max(88svh, 44rem); display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 2.25rem; }
 .hero-copy { max-width: 36rem; text-align: center; }
 .brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--lilac); }
@@ -82,7 +84,8 @@ img { max-width: 100%; display: block; }
 /* tablet e PC: foto do lado esquerdo, texto do lado direito */
 @media (min-width: 768px) {
   .hero-img { right: auto; width: 56%; object-position: 45% 25%; }
-  .hero::after { background: linear-gradient(270deg, var(--ink) 0 44%, rgb(11 11 11 / .82) 52%, rgb(11 11 11 / .38) 64%, rgb(11 11 11 / .15) 100%); }
+  .hero-video { top: 0; width: 56%; }
+  .hero::after { background: linear-gradient(90deg, rgb(247 241 230 / .14) 0, rgb(247 241 230 / 0) 34%), linear-gradient(270deg, var(--ink) 0 44%, rgb(11 11 11 / .7) 51%, rgb(11 11 11 / .26) 64%, rgb(11 11 11 / .15) 100%); }
   .hero-inner { justify-content: flex-end; }
   .hero-copy { text-align: left; width: 44%; max-width: 31rem; }
   .hero-sub { margin-left: 0; }
@@ -267,10 +270,11 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  .hero-video { display: none; }
   .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=8"></script>
+<script src="dados.js?v=9"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -311,6 +315,8 @@ fbq('track', 'PageView');
     <button type="button" data-lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</button>
   </nav>
   <picture><source media="(max-width: 767.98px)" srcset="assets/banner-celular.webp"><img class="hero-img" src="assets/banner.webp" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt=""></picture>
+  <!-- vídeo do banner: a foto acima fica no lugar enquanto ele carrega ou se não puder tocar -->
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="assets/banner-video.mp4" type="video/mp4"></video>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="brand" id="marca-topo" data-d="marca"></p>
@@ -574,6 +580,22 @@ document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("cli
 /* abre em português; ?lang=en ou ?lang=es no endereço já abre no idioma */
 setLang((location.search.match(/[?&]lang=(pt|en|es)\b/) || [])[1] || "pt", true);
 $("year").textContent = new Date().getFullYear();
+
+/* --- vídeo do banner: aparece por cima da foto só quando já está tocando --- */
+(function () {
+  const v = $("hero-video");
+  /* quem pede menos movimento ou economia de dados fica com a foto */
+  if (reduced || navigator.connection?.saveData) { v.removeAttribute("autoplay"); v.pause(); v.innerHTML = ""; v.load(); return; }
+  v.poster = document.querySelector(".hero-img").currentSrc;
+  v.muted = true;
+  const on = () => v.classList.add("on");
+  v.addEventListener("playing", on);
+  if (!v.paused && v.readyState > 2) on();
+  const play = () => v.play()?.catch(() => {});
+  play();
+  /* pausa fora da tela, para não gastar bateria */
+  new IntersectionObserver((e) => (e[0].isIntersecting ? play() : v.pause())).observe(v);
+})();
 
 /* --- carrossel de projetos: contínuo, pausa no hover, arrasto e setas --- */
 (function () {

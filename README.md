@@ -10,6 +10,10 @@ Site estático de Kauhza: banner, projetos recentes, portfólio, "Quem sou eu", 
 
 O que está entre `[colchetes]` ainda precisa ser preenchido.
 
+## Vídeo do banner
+
+`assets/banner-video.mp4`: vertical, sem áudio, H.264, até uns 2 MB. A foto (`banner.webp` e `banner-celular.webp`) aparece enquanto ele carrega, ou no lugar dele se o navegador bloquear o vídeo ou o visitante pedir menos movimento.
+
 ## Formulário e tracking
 
 Campos em `dados.js`; vazio = desligado.
