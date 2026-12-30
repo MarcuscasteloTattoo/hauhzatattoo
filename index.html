@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=19">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=19">
+<link rel="icon" type="image/png" href="favicon.png?v=18">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=18">
 <link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
@@ -133,7 +133,8 @@ img { max-width: 100%; display: block; }
 .car-track { display: flex; width: max-content; will-change: transform; }
 .car-copy { display: flex; }
 .style-card { flex: none; width: 15rem; padding-right: 1.5rem; }
-.style-card .ph { cursor: zoom-in; }
+.style-card .ph { cursor: zoom-in; transition: transform .3s ease; }
+.style-card .ph:hover { transform: scale(1.03); }
 @media (min-width: 640px) { .style-card { width: 19rem; } }
 .style-card h3 { margin-top: 1.25rem; font-size: 1.25rem; }
 .style-card p { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
@@ -148,7 +149,8 @@ img { max-width: 100%; display: block; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
 .pf { display: block; padding: 0; border: 0; background: none; border-radius: .75rem; overflow: hidden; cursor: zoom-in; }
-.pf .ph { border-radius: .75rem; }
+.pf .ph { border-radius: .75rem; transition: transform .3s ease; }
+.pf:hover .ph { transform: scale(1.04); }
 
 /* ---------- SOBRE ---------- */
 .about { display: grid; align-items: center; gap: 2.5rem; }
@@ -274,46 +276,6 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   .brand { font-size: .7rem; letter-spacing: .18em; }
 }
 
-/* ---------- ANIMAÇÕES (só transform e opacity) ----------
-   A classe "anim" entra no <html> por JavaScript e só quando o aparelho não pede menos movimento.
-   Sem ela, tudo aparece no estado final. */
-/* 1. seções: aparecem ao rolar, uma vez */
-.anim .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-.anim .rv.in { opacity: 1; transform: none; }
-/* 2. banner: textos em cascata e zoom lento do fundo */
-.anim .hero-copy > * { animation: entra .6s ease both; }
-.anim .hero-copy > :nth-child(2) { animation-delay: 80ms; }
-.anim .hero-copy > :nth-child(3) { animation-delay: 160ms; }
-.anim .hero-copy > :nth-child(4) { animation-delay: 240ms; }
-.anim .hero-img, .anim .hero-video { animation: zoom 12s ease-out forwards; }
-@keyframes entra { from { opacity: 0; transform: translateY(16px); } }
-@keyframes zoom { to { transform: scale(1.05); } }
-/* 3. cards: zoom na foto e borda roxa, no mouse e no toque */
-.ph img { transition: transform .35s ease; }
-.review { position: relative; }
-.ph::after, .review::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: inherit; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
-.review::after { inset: -1px; }
-@media (hover: hover) {
-  .style-card .ph:hover img, .pf:hover img { transform: scale(1.03); }
-  .style-card .ph:hover::after, .pf:hover .ph::after, .review:hover::after { opacity: 1; }
-}
-.style-card .ph:active img, .pf:active img { transform: scale(1.03); }
-.style-card .ph:active::after, .pf:active .ph::after, .review:active::after { opacity: 1; }
-/* 4. botão do banner: brilho a cada 4 s */
-.btn-hero { position: relative; overflow: hidden; }
-.anim .btn-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(247 241 230 / .55) 50%, transparent 65%); transform: translateX(-100%); animation: brilho 4s ease-in-out 1.2s infinite; pointer-events: none; }
-@keyframes brilho { 0% { transform: translateX(-100%); } 28%, 100% { transform: translateX(100%); } }
-/* 5. avaliações: troca com fade e deslize curto */
-.anim .reviews { transition: opacity .2s ease, transform .2s ease; }
-.anim .reviews.sai { opacity: 0; transform: translateX(calc(var(--dir, 1) * -14px)); }
-.anim .reviews.entra { opacity: 0; transform: translateX(calc(var(--dir, 1) * 14px)); transition: none; }
-/* 7. linha roxa sob os títulos de seção */
-main h2::after { content: ""; display: block; width: 3.25rem; height: 2px; margin-top: .7rem; background: var(--accent); transform-origin: left; }
-main h2.h2::after { margin-inline: auto; transform-origin: center; }
-main .quote h2::after { background: var(--lilac); }
-.anim main h2::after { transform: scaleX(0); transition: transform .7s ease .15s; }
-.anim main h2.in::after { transform: none; }
-
 /* ---------- LIGHTBOX ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(8 8 8 / .94); }
 .lb-media img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; border-radius: .5rem; }
@@ -330,11 +292,10 @@ main .quote h2::after { background: var(--lilac); }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .hero-video { display: none; }
-  .btn-wa, .btn-hero, .ph img, .review-photo img, .ph::after, .review::after { transition: none; }
+  .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=19"></script>
-<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("anim");</script>
+<script src="dados.js?v=18"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -737,24 +698,13 @@ $("reviews").addEventListener("click", (e) => {
 });
 (function () {
   const box = $("reviews"), wrap = $("reviews-box");
-  let paused = false, trocando = false;
+  let paused = false;
   function scroll(dir) {
     const c = box.querySelector(".review"), w = (c ? c.offsetWidth : box.clientWidth) + 16;
-    const fim = box.scrollWidth - box.clientWidth;
-    const alvo = dir === 1 ? (box.scrollLeft >= fim - 8 ? 0 : box.scrollLeft + w) : (box.scrollLeft <= 8 ? fim : box.scrollLeft - w);
-    const ir = () => box.scrollTo({ left: alvo, behavior: "instant" });
-    if (!document.documentElement.classList.contains("anim")) return ir();
-    if (trocando) return;
-    trocando = true;
-    box.style.setProperty("--dir", dir);
-    box.classList.add("sai");
-    setTimeout(() => {
-      ir();
-      box.classList.replace("sai", "entra");
-      box.offsetWidth; /* aplica o ponto de partida antes de animar a entrada */
-      box.classList.remove("entra");
-      setTimeout(() => { trocando = false; }, 200);
-    }, 200);
+    const behavior = reduced ? "auto" : "smooth";
+    if (dir === 1 && box.scrollLeft + box.clientWidth >= box.scrollWidth - 8) return box.scrollTo({ left: 0, behavior });
+    if (dir === -1 && box.scrollLeft <= 8) return box.scrollTo({ left: box.scrollWidth, behavior });
+    box.scrollBy({ left: dir * w, behavior });
   }
   $("rev-prev").onclick = () => scroll(-1);
   $("rev-next").onclick = () => scroll(1);
@@ -841,33 +791,6 @@ document.addEventListener("click", (e) => {
       enviar(DADOS.webhook, new URLSearchParams({ event_id, ...dados }).toString(), "application/x-www-form-urlencoded").then(lead).catch(() => {}).finally(abrir);
     } else { lead(); abrir(); }
   });
-})();
-
-/* --- animações ao rolar: cada uma acontece uma vez só --- */
-(function () {
-  addEventListener("touchstart", () => {}, { passive: true }); /* liga o :active no iPhone */
-  if (!document.documentElement.classList.contains("anim")) return;
-  const aoEntrar = (els, fn, margem) => {
-    const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: margem });
-    els.forEach((el) => io.observe(el));
-  };
-  const mostrar = (el) => el.classList.add("in");
-  const secoes = document.querySelectorAll("main > section > .wrap, main > section.wrap");
-  secoes.forEach((el) => el.classList.add("rv"));
-  aoEntrar(secoes, mostrar, "0px 0px -8% 0px");
-  aoEntrar(document.querySelectorAll("main h2"), mostrar, "0px 0px -10% 0px");
-  /* nota: conta de 0 até o valor em 800 ms */
-  aoEntrar(document.querySelectorAll(".rev-num"), (el) => {
-    const final = () => L.t.nota, max = parseFloat(final().replace(",", ".")), t0 = performance.now();
-    if (!(max > 0)) return;
-    (function passo(t) {
-      const p = Math.min(Math.max(0, t - t0) / 800, 1);
-      if (p === 1) { el.textContent = final(); return; }
-      const v = (max * (1 - (1 - p) ** 3)).toFixed(1);
-      el.textContent = final().includes(",") ? v.replace(".", ",") : v;
-      requestAnimationFrame(passo);
-    })(t0);
-  }, "0px 0px -10% 0px");
 })();
 
 /* --- lightbox: portfólio (com setas) e fotos das avaliações (avulsas) --- */
