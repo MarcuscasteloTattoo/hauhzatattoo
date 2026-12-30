@@ -8,9 +8,11 @@
 const DADOS = {
 
   /* ---------- 1. IDENTIDADE ---------- */
-  nome:   "Hauhza",                     // como aparece nas frases. Ex.: "João Silva"
-  marca:  "Hauhza Tattoo",              // topo, rodapé e aba. Ex.: "João Silva Tattoo"
+  nome:   "Kauhza",                     // como aparece nas frases. Ex.: "João Silva"
+  marca:  "Kauhza Tattoo",              // topo, rodapé e aba. Ex.: "João Silva Tattoo"
   genero: "m",                          // "m" = o tatuador   |   "f" = a tatuadora
+
+  logo: "assets/logo.webp",             // aparece no banner. Vazio = mostra o nome do estúdio
 
   /* título grande do banner; também entra nas frases do site */
   estilo: {
@@ -94,28 +96,28 @@ const DADOS = {
      {o} = o/a   {tatuador} = tatuador/tatuadora   {especializado} = especializado/especializada */
   textos: {
     pt: {
-      descricao: "Tatuagens em {estilo}, com riqueza de detalhes e projetos personalizados. Conheça o trabalho d{o} {tatuador} {nome} e solicite seu orçamento pelo WhatsApp.",
+      descricao: "Tatuagens em {estilo}, com riqueza de detalhes e projetos personalizados. Conheça o trabalho de {nome} e solicite seu orçamento pelo WhatsApp.",
       letreiro: ["{estilo}", "Detalhismo", "Profundidade", "Contraste", "Projetos personalizados", "Exclusividade"],
       banner: "Tatuagens em {estilo}, com profundidade, contraste e riqueza de detalhes em cada projeto personalizado.",
-      fotoBanner: "{nome} tatuando no estúdio",
-      fotoSobre: "Retrato de {nome}",
-      sobre1: "Sou {o} {nome}, {tatuador} {especializado} em {estilo}.",
+      fotoBanner: "{nome} no sofá do estúdio, com um tablet de desenho nas mãos",
+      fotoSobre: "Retrato de {nome}, com tatuagens no pescoço e nos braços",
+      sobre1: "Sou {nome}, especialista em {estilo}.",
       sobre2: "Cada projeto é criado de forma personalizada, a partir da sua ideia e da sua história, com atenção a cada sombra, textura e detalhe.",
       sobre3: "Vamos juntos transformar suas ideias em arte?",
-      avaliacoes: "Avaliações reais de quem já tatuou com {o} {nome}, direto do Google.",
+      avaliacoes: "Avaliações reais de quem já tatuou com {nome}, direto do Google.",
       local: "Estúdio privado. Atendimento somente com hora marcada.",
-      precoTitulo: "Qual o valor médio de uma tatuagem com {o} {nome}?",
-      precoTexto: "Uma tatuagem com {o} <strong>{nome}</strong> custa em média de <strong>{preco}</strong>, <strong>{sessao}</strong>.",
+      precoTitulo: "Qual o valor médio de uma tatuagem com {nome}?",
+      precoTexto: "Uma tatuagem com <strong>{nome}</strong> custa em média de <strong>{preco}</strong>, <strong>{sessao}</strong>.",
       precoChamada: "Solicite seu orçamento se cadastrando abaixo",
       botao: "Quero receber meu orçamento",
-      whatsapp: "Olá, vim pelo site d{o} {nome} e quero fazer minha tatuagem!",
+      whatsapp: "Olá, vim pelo site de {nome} e quero fazer minha tatuagem!",
     },
     en: {
       descricao: "Tattoos in {estilo}, rich in detail, with custom projects. Discover the work of tattoo artist {nome} and request your quote on WhatsApp.",
       letreiro: ["{estilo}", "Attention to detail", "Depth", "Contrast", "Custom projects", "Exclusivity"],
       banner: "Tattoos in {estilo}, with depth, contrast and rich detail in every custom project.",
-      fotoBanner: "{nome} tattooing in the studio",
-      fotoSobre: "Portrait of {nome}",
+      fotoBanner: "{nome} on the studio sofa, holding a drawing tablet",
+      fotoSobre: "Portrait of {nome}, with tattoos on the neck and arms",
       sobre1: "I'm {nome}, a tattoo artist specializing in {estilo}.",
       sobre2: "Every project is custom-made from your idea and your story, with attention to every shadow, texture and detail.",
       sobre3: "Shall we turn your ideas into art together?",
@@ -131,9 +133,9 @@ const DADOS = {
       descricao: "Tatuajes en {estilo}, con gran riqueza de detalles y proyectos personalizados. Conoce el trabajo de {nome} y solicita tu presupuesto por WhatsApp.",
       letreiro: ["{estilo}", "Detallismo", "Profundidad", "Contraste", "Proyectos personalizados", "Exclusividad"],
       banner: "Tatuajes en {estilo}, con profundidad, contraste y gran riqueza de detalles en cada proyecto personalizado.",
-      fotoBanner: "{nome} tatuando en el estudio",
-      fotoSobre: "Retrato de {nome}",
-      sobre1: "Soy {nome}, {tatuador} {especializado} en {estilo}.",
+      fotoBanner: "{nome} en el sofá del estudio, con una tableta de dibujo en las manos",
+      fotoSobre: "Retrato de {nome}, con tatuajes en el cuello y los brazos",
+      sobre1: "Soy {nome}, especialista en {estilo}.",
       sobre2: "Cada proyecto se crea de forma personalizada, a partir de tu idea y tu historia, con atención a cada sombra, textura y detalle.",
       sobre3: "¿Transformamos juntos tus ideas en arte?",
       avaliacoes: "Reseñas reales de quienes ya se tatuaron con {nome}, directo de Google. (Reseñas en su portugués original.)",

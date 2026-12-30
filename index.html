@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- ===== TROCAR POR TATUADOR: título e prévia do link no WhatsApp, Google e redes =====
      (esses serviços não leem o dados.js, por isso estas linhas são editadas aqui) -->
-<title>Hauhza Tattoo | [Estilo principal]</title>
-<meta name="description" content="Tatuagens em [estilo principal], com projetos personalizados. Conheça o trabalho de Hauhza e solicite seu orçamento pelo WhatsApp.">
-<meta property="og:title" content="Hauhza Tattoo | [Estilo principal]">
-<meta property="og:description" content="[Estilo principal] com Hauhza. Orçamento pelo WhatsApp.">
+<title>Kauhza Tattoo | [Estilo principal]</title>
+<meta name="description" content="Tatuagens em [estilo principal], com projetos personalizados. Conheça o trabalho de Kauhza e solicite seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="Kauhza Tattoo | [Estilo principal]">
+<meta property="og:description" content="[Estilo principal] com Kauhza. Orçamento pelo WhatsApp.">
 <!-- depois de publicar, use o endereço completo: https://SEUSITE.com.br/assets/banner.webp -->
 <meta property="og:image" content="assets/banner.webp">
 <!-- ===== FIM DO BLOCO ===== -->
@@ -17,7 +17,8 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/banner.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banner.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banner-celular.webp" media="(max-width: 767.98px)" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
 @font-face { font-family: "Crimson Text Local"; src: url("fonts/CrimsonText-Regular.ttf") format("truetype"); font-weight: 400 500; font-style: normal; font-display: swap; }
@@ -64,23 +65,27 @@ img { max-width: 100%; display: block; }
 
 /* ---------- HERO ---------- */
 .hero { position: relative; overflow: hidden; background: var(--ink); color: var(--hero-fg); }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: rgb(10 10 10 / .6); pointer-events: none; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 11 11 / .3) 0, rgb(11 11 11 / .2) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 88%); pointer-events: none; }
 .hero-inner { position: relative; z-index: 1; min-height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 3.5rem; }
 .hero-copy { max-width: 36rem; text-align: center; }
 .brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); }
+.brand img { width: 7rem; height: auto; margin-inline: auto; }
+@media (min-width: 768px) { .brand img { width: 11rem; margin-inline: 0; } }
 .hero h1 { font-size: clamp(3rem, 1.6rem + 4.4vw, 5.25rem); line-height: 1.05; }
 .hero-sub { margin: 1.5rem auto 0; max-width: 28rem; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.65; color: var(--hero-muted); }
 @media (min-width: 768px) { .hero-inner { min-height: 84svh; align-items: center; padding-block: 6rem; } }
 /* tablet e PC: foto do lado esquerdo, texto do lado direito */
 @media (min-width: 768px) {
   .hero-img { right: auto; width: 56%; object-position: 45% 25%; }
-  .hero::after { background: linear-gradient(270deg, var(--ink) 0 44%, rgb(11 11 11 / .55) 58%, rgb(10 10 10 / .12) 100%); }
+  .hero::after { background: linear-gradient(270deg, var(--ink) 0 44%, rgb(11 11 11 / .82) 52%, rgb(11 11 11 / .38) 64%, rgb(11 11 11 / .15) 100%); }
   .hero-inner { justify-content: flex-end; }
   .hero-copy { text-align: left; width: 44%; max-width: 31rem; }
   .hero-sub { margin-left: 0; }
 }
-@media (min-width: 768px) and (max-width: 1023px) { .hero h1 { font-size: 3.25rem; } .lang { top: 1rem; } }
+@media (min-width: 768px) and (max-width: 1023px) { .brand img { width: 7rem; height: auto; margin-inline: auto; }
+@media (min-width: 768px) { .brand img { width: 11rem; margin-inline: 0; } }
+.hero h1 { font-size: 3.25rem; } .lang { top: 1rem; } }
 
 /* idiomas */
 .lang { position: absolute; z-index: 3; display: flex; gap: .35rem; top: calc(.85rem + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -295,10 +300,10 @@ fbq('track', 'PageView');
     <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3C3B6E"/></svg>EN</button>
     <button type="button" data-lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>ES</button>
   </nav>
-  <img class="hero-img" src="assets/banner.webp" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt="">
+  <picture><source media="(max-width: 767.98px)" srcset="assets/banner-celular.webp"><img class="hero-img" src="assets/banner.webp" fetchpriority="high" decoding="async" data-a="alt:heroAlt" alt=""></picture>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="brand" data-d="marca"></p>
+      <p class="brand" id="marca-topo" data-d="marca"></p>
       <h1 data-t="h1"></h1>
       <p class="hero-sub" data-t="heroSub"></p>
     </div>
@@ -500,6 +505,7 @@ for (const code of ["pt", "en", "es"]) {
   const arroba = DADOS.instagram.replace(/^@/, "").trim();
   const d = { nome: DADOS.nome, marca: DADOS.marca, regiao: DADOS.regiao, arroba: "@" + (arroba || "[instagram]") };
   document.querySelectorAll("[data-d]").forEach((el) => { el.textContent = d[el.dataset.d]; });
+  if (DADOS.logo) $("marca-topo").innerHTML = `<img src="${esc(DADOS.logo)}" alt="${esc(DADOS.marca)}" width="600" height="547">`;
   $("endereco").innerHTML = DADOS.endereco.map(esc).join("<br>");
   /* link vazio no dados.js: o elemento aparece, mas não leva a lugar nenhum */
   const links = { instagram: arroba && `https://www.instagram.com/${arroba}/`, google: DADOS.avaliacoes.link, mapa: DADOS.linkMapa };

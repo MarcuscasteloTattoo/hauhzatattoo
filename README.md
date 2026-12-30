@@ -1,11 +1,11 @@
-# Hauhza Tattoo
+# Kauhza Tattoo
 
-Site estático do Hauhza: banner, projetos recentes, portfólio, "Quem sou eu", avaliações do Google, localização e formulário de orçamento que abre o WhatsApp. Em português, inglês e espanhol (`?lang=en` e `?lang=es` abrem direto no idioma). Não precisa de build.
+Site estático de Kauhza: banner, projetos recentes, portfólio, "Quem sou eu", avaliações do Google, localização e formulário de orçamento que abre o WhatsApp. Em português, inglês e espanhol (`?lang=en` e `?lang=es` abrem direto no idioma). Não precisa de build.
 
 ## Onde editar
 
 - `dados.js`: nome, estilo, WhatsApp, Instagram, endereço, preço, projetos, portfólio, avaliações, textos, Pixel, webhook e planilha.
-- `assets/`: fotos. Banner 1400 x 2113, retrato 800 x 1000, projetos e portfólio 900 x 1125, até 300 KB cada. Cada foto de projeto ou portfólio precisa de uma cópia menor com `-480` no nome (480 x 600), usada no celular.
+- `assets/`: fotos. `banner.webp` 1400 x 2100 (computador), `banner-celular.webp` 800 x 1333 (celular, rosto no terço de cima), `logo.webp` branco com fundo transparente, retrato 800 x 1000, projetos e portfólio 900 x 1125, até 300 KB cada. Cada foto de projeto ou portfólio precisa de uma cópia menor com `-480` no nome (480 x 600), usada no celular.
 - Topo do `index.html`, bloco "TROCAR POR TATUADOR": título e texto da prévia do link no WhatsApp.
 
 O que está entre `[colchetes]` ainda precisa ser preenchido.
