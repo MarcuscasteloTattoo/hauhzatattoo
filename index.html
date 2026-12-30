@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#111014">
-<link rel="icon" type="image/png" href="favicon.png?v=20">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20">
+<link rel="icon" type="image/png" href="favicon.png?v=21">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=21">
 <link rel="preload" as="image" href="assets/banner-video-inicio.webp" fetchpriority="high">
 <style>
 /* fontes locais (pasta fonts/, licença SIL OFL 1.1) */
@@ -71,7 +71,7 @@ img { max-width: 100%; display: block; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .hero-video { position: absolute; left: 0; top: -7%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
 .hero-video.off { visibility: hidden; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(247 241 230 / .14) 0, rgb(247 241 230 / 0) 30%), linear-gradient(180deg, rgb(11 11 11 / .34) 0, rgb(11 11 11 / .22) 26%, rgb(11 11 11 / .86) 46%, var(--ink) 86%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(247 241 230 / .14) 0, rgb(247 241 230 / 0) 30%), linear-gradient(180deg, rgb(11 11 11 / .34) 0, rgb(11 11 11 / .22) 32%, rgb(11 11 11 / .84) 56%, var(--ink) 86%); pointer-events: none; }
 .hero-inner { position: relative; z-index: 1; min-height: max(88svh, 44rem); display: flex; align-items: flex-end; justify-content: center; padding-block: 5rem 2.25rem; }
 .hero-copy { max-width: 36rem; text-align: center; }
 .brand { margin-bottom: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--lilac); }
@@ -94,11 +94,6 @@ img { max-width: 100%; display: block; }
 @media (min-width: 768px) { .brand img { width: 11rem; margin-inline: 0; } }
 .hero h1 { font-size: 3.25rem; } .lang { top: 1rem; } }
 
-.btn-hero {
-  display: inline-block; margin-top: 1.75rem; padding: .9rem 2rem; border-radius: 999px; background: var(--lilac); color: var(--ink);
-  font-size: .9rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: transform .2s ease, filter .2s;
-}
-.btn-hero:hover { transform: scale(1.02); filter: brightness(1.06); }
 
 /* idiomas */
 .lang { position: absolute; z-index: 3; display: flex; gap: .35rem; top: calc(.85rem + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -292,10 +287,10 @@ footer { background: var(--ink); color: var(--hero-fg); border-top: 1px solid rg
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .hero-video { display: none; }
-  .btn-wa, .btn-hero, .pf .ph, .review-photo img { transition: none; }
+  .btn-wa, .pf .ph, .review-photo img { transition: none; }
 }
 </style>
-<script src="dados.js?v=20"></script>
+<script src="dados.js?v=21"></script>
 <!-- Meta Pixel: só carrega quando DADOS.pixel estiver preenchido no dados.js -->
 <script>
 if (/^\d{10,20}$/.test(DADOS.pixel)) {
@@ -342,7 +337,6 @@ fbq('track', 'PageView');
       <p class="brand" id="marca-topo" data-d="topo"></p>
       <h1 data-t="h1"></h1>
       <p class="hero-sub" data-t="heroSub"></p>
-      <a class="btn-hero" href="#orcamento" data-t="heroBotao">Pedir orçamento</a>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
@@ -478,7 +472,7 @@ const TXT = {
     form: { nome: "Name", tel: "Phone", errNome: "Please enter your name.", errTel: "Please enter a valid phone number with area code.", ok: "We opened WhatsApp in another tab. Just send the message to get your quote.", link: "Didn't open? Tap here.", semWa: "The WhatsApp number is missing in dados.js. No data was sent." },
     ampliar: "Enlarge: ",
     t: {
-      projetos: "Recent projects", portTitulo: "Portfolio", heroBotao: "Get a quote", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews",
+      projetos: "Recent projects", portTitulo: "Portfolio", avBadge: "{total} reviews", avTitulo: "What clients say", avLink: "See all reviews",
       fNome: "Name", fTel: "Phone / WhatsApp", locTitulo: "Find us", direitos: "All rights reserved.",
     },
     a: {
@@ -492,7 +486,7 @@ const TXT = {
     form: { nome: "Nombre", tel: "Teléfono", errNome: "Escribe tu nombre.", errTel: "Escribe un teléfono válido con código de área.", ok: "Abrimos WhatsApp en otra pestaña. Solo envía el mensaje para recibir tu presupuesto.", link: "¿No se abrió? Toca aquí.", semWa: "Falta el número de WhatsApp en dados.js. No se envió ningún dato." },
     ampliar: "Ampliar: ",
     t: {
-      projetos: "Proyectos recientes", portTitulo: "Portafolio", heroBotao: "Pedir presupuesto", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas",
+      projetos: "Proyectos recientes", portTitulo: "Portafolio", avBadge: "{total} reseñas", avTitulo: "Lo que dicen los clientes", avLink: "Ver todas las reseñas",
       fNome: "Nombre", fTel: "Teléfono / WhatsApp", locTitulo: "Dónde estamos", direitos: "Todos los derechos reservados.",
     },
     a: {
