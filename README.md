@@ -1,0 +1,24 @@
+# Hauhza Tattoo
+
+Site estático do Hauhza: banner, projetos recentes, portfólio, "Quem sou eu", avaliações do Google, localização e formulário de orçamento que abre o WhatsApp. Em português, inglês e espanhol (`?lang=en` e `?lang=es` abrem direto no idioma). Não precisa de build.
+
+## Onde editar
+
+- `dados.js`: nome, estilo, WhatsApp, Instagram, endereço, preço, projetos, portfólio, avaliações, textos, Pixel, webhook e planilha.
+- `assets/`: fotos. Banner 1400 x 2113, retrato 800 x 1000, projetos e portfólio 900 x 1125, até 300 KB cada.
+- Topo do `index.html`, bloco "TROCAR POR TATUADOR": título e texto da prévia do link no WhatsApp.
+
+O que está entre `[colchetes]` ainda precisa ser preenchido.
+
+## Formulário e tracking
+
+Campos em `dados.js`; vazio = desligado.
+
+- `whatsapp`: obrigatório. Sem ele, o formulário avisa e não envia nada.
+- `webhook` (Make): recebe `event_id`, `nome`, `whatsapp`, `whatsapp_numero`, `idioma`, `pagina`, `data_envio`, UTMs, `fbclid`, `gclid`, `fbp` e `fbc`. Se demorar mais de 4 segundos, o WhatsApp abre mesmo assim.
+- `planilha` (Apps Script): recebe os mesmos dados em JSON, em paralelo.
+- `pixel`: `PageView` ao abrir; `Lead` uma vez, só depois do formulário válido e do webhook responder (sem webhook, vale o formulário válido); `Contact` em link de WhatsApp ou telefone fora do formulário. O mesmo contato em 24 horas não gera outro `Lead`.
+
+## Publicar no GitHub Pages
+
+Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
